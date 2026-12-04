@@ -17,7 +17,7 @@ import su.nightexpress.excellentcrates.crates.data.crate.StandardCrateItem;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;
 import su.nightexpress.excellentcrates.crates.lang.CratesLang;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.StringUtil;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 

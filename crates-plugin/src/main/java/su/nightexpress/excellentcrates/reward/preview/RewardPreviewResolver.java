@@ -16,7 +16,7 @@ import su.nightexpress.excellentcrates.api.common.preview.NameAndLore;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.data.model.RewardPreview;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardId;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.LangUtil;
 
@@ -61,7 +61,7 @@ public class RewardPreviewResolver {
     private NameAndLore computeFromIcon(Reward reward) {
         RewardPreview preview = reward.getPreview();
         AdaptedItem icon = preview.getIcon();
-        ItemStack itemStack = icon.getItemStack();
+        ItemStack itemStack = icon.createItem();
 
         if (itemStack == null) {
             LOGGER.warn("Failed to update preview for reward {}: item data is invalid.", reward.id());

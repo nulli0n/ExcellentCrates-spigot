@@ -25,8 +25,8 @@ import su.nightexpress.excellentcrates.reward.items.editor.ui.RewardItemsEditorU
 import su.nightexpress.excellentcrates.reward.items.editor.ui.menu.context.RewardItemsMenuContext;
 import su.nightexpress.excellentcrates.reward.items.lang.RewardItemsLang;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
 import su.nightexpress.nightcore.config.FileConfig;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.ui.inventory.action.ActionContext;
 import su.nightexpress.nightcore.ui.inventory.item.ItemPopulator;
 import su.nightexpress.nightcore.ui.inventory.item.ItemState;

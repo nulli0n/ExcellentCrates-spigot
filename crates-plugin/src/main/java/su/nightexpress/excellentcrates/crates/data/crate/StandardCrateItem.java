@@ -6,7 +6,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.data.model.CrateItem;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 
 @NullMarked
 public class StandardCrateItem implements CrateItem {

@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 
 @NullMarked
 public interface RewardPreview {

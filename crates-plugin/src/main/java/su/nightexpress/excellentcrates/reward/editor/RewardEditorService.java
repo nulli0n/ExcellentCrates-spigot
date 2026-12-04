@@ -25,7 +25,7 @@ import su.nightexpress.excellentcrates.reward.editor.context.RewardCreationConte
 import su.nightexpress.excellentcrates.reward.editor.lang.RewardEditorLang;
 import su.nightexpress.excellentcrates.reward.lang.RewardsLang;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 
@@ -165,7 +165,7 @@ public class RewardEditorService {
 
             RewardPreview preview = reward.getPreview();
             preview.setIcon(item);
-            preview.setInheritFromIcon(!ItemHelper.isBukkitOnly(itemStack));
+            preview.setInheritFromIcon(!ItemHelper.isNativeOnly(itemStack));
 
             return ActionResult.ok();
         });

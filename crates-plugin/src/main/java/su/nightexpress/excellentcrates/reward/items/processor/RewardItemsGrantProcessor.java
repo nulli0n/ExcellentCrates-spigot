@@ -21,7 +21,7 @@ public class RewardItemsGrantProcessor implements RewardGrantProcessor {
         if (component == null || component.isEmpty()) return;
 
         component.getItems().forEach(provider -> {
-            ItemStack itemStack = provider.getItemStack();
+            ItemStack itemStack = provider.createItem();
             if (itemStack == null) return;
 
             Players.addItem(player, itemStack);

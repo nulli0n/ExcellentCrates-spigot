@@ -17,7 +17,7 @@ import su.nightexpress.excellentcrates.keys.data.key.StandardKeyItem;
 import su.nightexpress.excellentcrates.keys.editor.context.KeyCreationContext;
 import su.nightexpress.excellentcrates.keys.editor.lang.KeyEditorLang;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.StringUtil;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;

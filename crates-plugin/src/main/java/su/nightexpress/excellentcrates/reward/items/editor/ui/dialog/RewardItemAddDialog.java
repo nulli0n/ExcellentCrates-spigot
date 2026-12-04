@@ -19,7 +19,7 @@ import su.nightexpress.nightcore.bridge.dialog.wrap.WrappedDialog;
 import su.nightexpress.nightcore.bridge.dialog.wrap.body.WrappedDialogBody;
 import su.nightexpress.nightcore.bridge.dialog.wrap.input.WrappedDialogInput;
 import su.nightexpress.nightcore.bridge.dialog.wrap.input.single.WrappedSingleOptionEntry;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.ItemBridge;
 import su.nightexpress.nightcore.integration.item.ItemProvider;
 import su.nightexpress.nightcore.ui.dialog.Dialogs;
@@ -55,7 +55,7 @@ public class RewardItemAddDialog extends Dialog<RewardItemAddDialogContext> {
 
         boolean isMixedItem = ItemHelper.isMixed(itemStack);
         AdaptedItem adaptedItem = ItemHelper.bukkitIfFromCrates(itemStack);
-        ItemProvider provider = ItemBridge.get().getProvider(itemStack);
+        ItemProvider<?> provider = ItemBridge.get().getProvider(itemStack);
 
         PlaceholderContext placeholders = PlaceholderContext.builder()
             .with(SharedPlaceholders.TYPE, () -> provider == null ? "null" : provider.getId())

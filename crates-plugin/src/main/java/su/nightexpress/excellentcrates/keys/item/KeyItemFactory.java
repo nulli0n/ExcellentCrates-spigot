@@ -11,7 +11,7 @@ import su.nightexpress.excellentcrates.api.key.data.model.KeyDisplay;
 import su.nightexpress.excellentcrates.api.key.data.model.KeyItem;
 import su.nightexpress.excellentcrates.api.key.placeholder.KeyPlaceholders;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.bukkit.NightItem;
 import su.nightexpress.nightcore.util.placeholder.PlaceholderContext;
@@ -63,6 +63,6 @@ public final class KeyItemFactory {
         KeyItem keyItem = key.getItem();
         AdaptedItem item = keyItem.getItem();
 
-        return item.itemStack();
+        return item.createOptional();
     }
 }

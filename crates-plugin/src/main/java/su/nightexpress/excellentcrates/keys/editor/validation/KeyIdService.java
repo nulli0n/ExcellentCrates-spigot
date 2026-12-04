@@ -11,8 +11,7 @@ import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.id.IdentifierParser;
 import su.nightexpress.excellentcrates.api.key.registry.KeyRegistry;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedDataItem;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.data.ItemIdData;
 import su.nightexpress.nightcore.util.BukkitThing;
 import su.nightexpress.nightcore.util.ItemUtil;
@@ -41,9 +40,9 @@ public class KeyIdService {
 
     public Optional<Identifier> createKeyId(ItemStack itemStack) {
         if (ItemHelper.isCustom(itemStack) && !ItemHelper.isMixed(itemStack)) {
-            AdaptedItem adaptedItem = ItemHelper.adapt(itemStack);
-            if (adaptedItem instanceof AdaptedDataItem<?> dataItem && dataItem.getData() instanceof ItemIdData idData) {
-                return IdentifierParser.parseSanitized(idData.getItemId());
+            AdaptedItem adapted = ItemHelper.adapt(itemStack);
+            if (adapted.getData() instanceof ItemIdData idData) {
+                return IdentifierParser.parseSanitized(idData.itemId());
             }
         }
 

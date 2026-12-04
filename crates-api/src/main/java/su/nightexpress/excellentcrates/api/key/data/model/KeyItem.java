@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.api.key.data.model;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 
 @NullMarked
 public interface KeyItem {

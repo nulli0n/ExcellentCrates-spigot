@@ -13,7 +13,7 @@ import su.nightexpress.excellentcrates.api.reward.placeholder.RewardPlaceholders
 import su.nightexpress.excellentcrates.api.reward.preview.RewardColorProvider;
 import su.nightexpress.excellentcrates.reward.preview.settings.RewardPreviewSettings;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.util.ItemUtil;
 import su.nightexpress.nightcore.util.bukkit.NightItem;
 
@@ -77,8 +77,7 @@ public class RewardPreviewService {
     public ItemStack createPreviewItem(Reward reward) {
         RewardPreview preview = reward.getPreview();
         AdaptedItem icon = preview.getIcon();
-        ItemStack itemStack = icon.getItemStack();
-        return itemStack != null ? itemStack : ItemHelper.createPlaceholder();
+        return ItemHelper.toItemStack(icon);
     }
 
     public Color getColor(Reward reward) {

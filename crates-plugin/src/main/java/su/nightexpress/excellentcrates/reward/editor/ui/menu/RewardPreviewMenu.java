@@ -109,7 +109,7 @@ public class RewardPreviewMenu extends AbstractObjectMenu<RewardPreviewMenuConte
         if (reward == null) return;
 
         RewardPreview preview = reward.getPreview();
-        ItemStack itemStack = preview.getIcon().getItemStack();
+        ItemStack itemStack = preview.getIcon().createItem();
 
         items.add(MenuItem.button()
             .defaultState(ItemState.builder()

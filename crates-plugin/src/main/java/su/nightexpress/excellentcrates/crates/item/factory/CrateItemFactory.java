@@ -50,6 +50,6 @@ public class CrateItemFactory implements ICrateItemFactory {
     @Override
     public Optional<ItemStack> baseItem(Crate crate) {
         CrateItem crateItem = crate.getItem();
-        return crateItem.getItem().itemStack();
+        return crateItem.getItem().createOptional();
     }
 }

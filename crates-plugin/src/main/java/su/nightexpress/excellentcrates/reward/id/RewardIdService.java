@@ -13,8 +13,7 @@ import su.nightexpress.excellentcrates.api.reward.registry.RewardId;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardRegistry;
 import su.nightexpress.excellentcrates.core.SharedConstants;
 import su.nightexpress.excellentcrates.util.ItemHelper;
-import su.nightexpress.nightcore.bridge.item.AdaptedDataItem;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.data.ItemIdData;
 import su.nightexpress.nightcore.util.BukkitThing;
 import su.nightexpress.nightcore.util.ItemUtil;
@@ -67,8 +66,8 @@ public class RewardIdService {
     public Optional<Identifier> createRewardId(ItemStack itemStack) {
         if (ItemHelper.isCustom(itemStack) && !ItemHelper.isMixed(itemStack)) {
             AdaptedItem adaptedItem = ItemHelper.adapt(itemStack);
-            if (adaptedItem instanceof AdaptedDataItem<?> dataItem && dataItem.getData() instanceof ItemIdData idData) {
-                return IdentifierParser.parseSanitized(idData.getItemId());
+            if (adaptedItem.getData() instanceof ItemIdData idData) {
+                return IdentifierParser.parseSanitized(idData.itemId());
             }
         }
 

@@ -5,10 +5,10 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.core.lang.Lang;
-import su.nightexpress.nightcore.bridge.item.AdaptedItem;
+import su.nightexpress.nightcore.integration.item.AdaptedItem;
 import su.nightexpress.nightcore.integration.item.ItemBridge;
 import su.nightexpress.nightcore.integration.item.ItemProviderKeys;
-import su.nightexpress.nightcore.integration.item.dummy.DummyItem;
+import su.nightexpress.nightcore.integration.item.bukkit.BukkitItemProvider;
 import su.nightexpress.nightcore.util.bukkit.NightItem;
 
 @NullMarked
@@ -25,27 +25,23 @@ public final class ItemHelper {
     }
 
     public static ItemStack toItemStack(AdaptedItem item) {
-        return item.itemStack().orElse(createPlaceholder());
-    }
-
-    public static boolean isBroken(AdaptedItem item) {
-        return item instanceof DummyItem;
+        return item.createOptional().orElse(createPlaceholder());
     }
 
     public static boolean isCustom(ItemStack itemStack) {
-        return !isBukkitOnly(itemStack);
+        return !isNativeOnly(itemStack);
     }
 
     public static boolean isMixed(ItemStack itemStack) {
         return ItemBridge.get().isMixed(itemStack);
     }
 
-    public static boolean isBukkitOnly(ItemStack itemStack) {
-        return ItemBridge.get().isBukkitOnly(itemStack);
+    public static boolean isNativeOnly(ItemStack itemStack) {
+        return ItemBridge.get().isNativeOnly(itemStack);
     }
 
     public static AdaptedItem bukkit(ItemStack itemStack) {
-        return ItemBridge.get().getBukkitProvider().wrapItem(itemStack).orElse(DummyItem.INSTANCE);
+        return ItemBridge.get().adapt(itemStack, BukkitItemProvider.INSTANCE).orElseThrow();
     }
 
     public static AdaptedItem bukkitIfMixed(ItemStack itemStack) {
@@ -57,7 +53,7 @@ public final class ItemHelper {
     }
 
     public static AdaptedItem bukkitIfFromCrates(ItemStack itemStack) {
-        if (ItemBridge.get().isProducedBy(itemStack, ItemProviderKeys.EXCELLENT_CRATES)) {
+        if (ItemBridge.get().isHandledBy(itemStack, ItemProviderKeys.EXCELLENT_CRATES)) {
             return bukkit(itemStack);
         }
 
@@ -65,6 +61,6 @@ public final class ItemHelper {
     }
 
     public static AdaptedItem adapt(ItemStack itemStack) {
-        return ItemBridge.get().adaptOrDummy(itemStack);
+        return ItemBridge.get().adapt(itemStack);
     }
 }
