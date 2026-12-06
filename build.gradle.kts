@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = "su.nightexpress.excellentcrates"
-    version = "7.2.1"
+    version = "7.3.0"
 
     repositories {
         mavenLocal()
