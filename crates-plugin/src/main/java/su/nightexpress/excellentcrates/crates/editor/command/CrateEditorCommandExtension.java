@@ -3,8 +3,8 @@ package su.nightexpress.excellentcrates.crates.editor.command;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.command.CrateCommand;
 import su.nightexpress.excellentcrates.core.crate.permission.CratePerms;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIService;

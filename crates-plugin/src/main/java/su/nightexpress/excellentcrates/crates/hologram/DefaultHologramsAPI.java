@@ -2,26 +2,16 @@ package su.nightexpress.excellentcrates.crates.hologram;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.id.IdentifiableRegistry;
 import su.nightexpress.excellentcrates.api.crate.Crate;
-import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramsAPI;
 
 @NullMarked
 public class DefaultHologramsAPI implements HologramsAPI {
 
-    private final IdentifiableRegistry<HologramProvider> providers;
-    private final HologramDisplayService                 displayService;
+    private final HologramDisplayService displayService;
 
-    public DefaultHologramsAPI(IdentifiableRegistry<HologramProvider> providers,
-                               HologramDisplayService displayService) {
-        this.providers = providers;
+    public DefaultHologramsAPI(HologramDisplayService displayService) {
         this.displayService = displayService;
-    }
-
-    @Override
-    public void registerProvider(HologramProvider provider) {
-        this.providers.register(provider);
     }
 
     @Override

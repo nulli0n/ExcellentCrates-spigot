@@ -5,7 +5,7 @@ import java.util.Comparator;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.text.StringRef;
+import su.nightexpress.engine.text.StringReference;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.rarity.Rarity;
 import su.nightexpress.excellentcrates.api.rarity.registry.RarityRegistry;
@@ -40,8 +40,8 @@ public class RewardRarityWeightSorter implements RewardSorter {
     }
 
     @Override
-    public StringRef getName() {
-        return StringRef.localized(RarityLang.REWARD_SORTER_RARITY_WEIGHT);
+    public StringReference getName() {
+        return RarityLang.REWARD_SORTER_RARITY_WEIGHT::text;
     }
 
     @Override

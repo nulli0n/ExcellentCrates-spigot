@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.reward.feature.limit.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.dialog.context.RewardLimitOptionsDialogContext;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.menu.context.RewardLimitsAlternativeMenuContext;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.menu.context.RewardLimitsMainMenuContext;

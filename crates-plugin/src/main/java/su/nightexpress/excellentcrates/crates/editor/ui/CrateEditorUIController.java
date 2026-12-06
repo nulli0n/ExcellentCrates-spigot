@@ -5,12 +5,12 @@ import java.util.function.Function;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.action.FeedbackHandler;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.id.IdentifierParser;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.action.FeedbackHandler;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.crates.editor.CrateEditorService;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;

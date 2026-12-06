@@ -5,14 +5,14 @@ import java.util.Comparator;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifiable;
-import su.nightexpress.engine.text.StringRef;
+import su.nightexpress.engine.text.StringReference;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 
 @NullMarked
 public interface RewardSorter extends Identifiable {
 
-    StringRef getName();
+    StringReference getName();
 
     Comparator<Reward> getComparator(Crate crate);
 }

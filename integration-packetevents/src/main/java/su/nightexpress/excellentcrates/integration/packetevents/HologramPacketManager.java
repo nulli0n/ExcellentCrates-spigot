@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import org.bukkit.Color;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
@@ -23,9 +24,8 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSp
 
 import io.github.retrooper.packetevents.util.SpigotConversionUtil;
 import net.kyori.adventure.text.Component;
-import su.nightexpress.engine.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.integration.packetevents.entity.Hologram;
-import su.nightexpress.excellentcrates.integration.packetevents.settings.HologramSettings;
+import su.nightexpress.excellentcrates.integration.packetevents.settings.PacketHologramSettings;
 import su.nightexpress.nightcore.bridge.paper.PaperBridge;
 import su.nightexpress.nightcore.util.Players;
 import su.nightexpress.nightcore.util.bridge.Software;
@@ -35,26 +35,24 @@ import su.nightexpress.nightcore.util.text.night.NightMessage;
 @NullMarked
 final class HologramPacketManager {
 
-    private final ReadOnlySettings<HologramSettings> settings;
-    private final PlayerManager                      playerManager;
+    private final PlayerManager playerManager;
 
-    HologramPacketManager(ReadOnlySettings<HologramSettings> settings) {
-        this.settings = settings;
+    HologramPacketManager() {
         this.playerManager = PacketEvents.getAPI().getPlayerManager();
     }
 
-    private int getDisplayBackgroundColor() {
-        int[] bgColor = this.settings.get().backgroundColor();
-        int alpha = bgColor[0];
-        int red = bgColor[1];
-        int green = bgColor[2];
-        int blue = bgColor[3];
+    private int getBackgroundColor(PacketHologramSettings settings) {
+        Color bgColor = settings.getBackgroundColor();
+        int alpha = bgColor.getAlpha();
+        int red = bgColor.getRed();
+        int green = bgColor.getGreen();
+        int blue = bgColor.getBlue();
 
         return ((alpha & 0xFF) << 24) | ((red & 0xFF) << 16) | ((green & 0xFF) << 8) | (blue & 0xFF);
     }
 
-    private byte getDisplayBillboard() {
-        return switch (this.settings.get().billboard()) {
+    private byte getDisplayBillboard(PacketHologramSettings settings) {
+        return switch (settings.getBillboard()) {
             case FIXED -> 0;
             case VERTICAL -> 1;
             case HORIZONTAL -> 2;
@@ -62,9 +60,9 @@ final class HologramPacketManager {
         };
     }
 
-    private byte getDisplayTextBitMask() {
-        boolean shadow = this.settings.get().shadow();
-        boolean seeThrough = this.settings.get().seeThrough();
+    private byte getDisplayTextBitMask(PacketHologramSettings settings) {
+        boolean shadow = settings.isShadow();
+        boolean seeThrough = settings.isSeeThrough();
 
         return (byte) ((shadow ? 0x01 : 0) | (seeThrough ? 0x02 : 0));
     }
@@ -78,21 +76,21 @@ final class HologramPacketManager {
     }
 
     public void sendHologramPackets(Player player, Hologram entity, boolean needSpawn,
-                                    String textLine) {
+                                    String textLine, PacketHologramSettings settings) {
         PaperBridge bridge = (PaperBridge) Software.get();
         NightComponent component = NightMessage.parse(textLine);
         Component textComponent = bridge.getTextComponentAdapter().adaptComponent(component);
 
-        float scale = (float) this.settings.get().scale();
+        float scale = (float) settings.getScale();
 
         PacketWrapper<?> dataPacket = this.createMetadataPacket(entity.getEntityId(), dataList -> {
             dataList.add(new EntityData<>(12, EntityDataTypes.VECTOR3F, new Vector3f(scale, scale, scale)));
-            dataList.add(new EntityData<>(15, EntityDataTypes.BYTE, this.getDisplayBillboard()));
+            dataList.add(new EntityData<>(15, EntityDataTypes.BYTE, this.getDisplayBillboard(settings)));
             dataList.add(new EntityData<>(23, EntityDataTypes.ADV_COMPONENT, textComponent));
-            dataList.add(new EntityData<>(24, EntityDataTypes.INT, this.settings.get().lineWidth()));
-            dataList.add(new EntityData<>(25, EntityDataTypes.INT, this.getDisplayBackgroundColor()));
-            dataList.add(new EntityData<>(26, EntityDataTypes.BYTE, (byte) this.settings.get().textOpacity()));
-            dataList.add(new EntityData<>(27, EntityDataTypes.BYTE, this.getDisplayTextBitMask()));
+            dataList.add(new EntityData<>(24, EntityDataTypes.INT, settings.getLineWidth()));
+            dataList.add(new EntityData<>(25, EntityDataTypes.INT, this.getBackgroundColor(settings)));
+            dataList.add(new EntityData<>(26, EntityDataTypes.BYTE, (byte) settings.getTextOpacity()));
+            dataList.add(new EntityData<>(27, EntityDataTypes.BYTE, this.getDisplayTextBitMask(settings)));
         });
 
         if (needSpawn) {

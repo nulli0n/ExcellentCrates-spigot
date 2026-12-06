@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.cost.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.cost.ui.menu.context.CostCategoriesMenuContext;
 import su.nightexpress.excellentcrates.cost.ui.menu.context.CostOptionsMenuContext;
 

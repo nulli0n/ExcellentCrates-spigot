@@ -4,7 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.block.BlockLinker;
 import su.nightexpress.excellentcrates.api.crate.block.crate.BlockComponent;

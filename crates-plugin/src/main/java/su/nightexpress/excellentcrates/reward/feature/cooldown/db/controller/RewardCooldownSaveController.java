@@ -2,12 +2,12 @@ package su.nightexpress.excellentcrates.reward.feature.cooldown.db.controller;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseTaskController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.db.RewardCooldownCachedDataService;
 
 @NullMarked
-public class RewardCooldownSaveController extends BaseController {
+public class RewardCooldownSaveController extends BaseTaskController {
 
     private final RewardCooldownCachedDataService dataService;
     private final int                             dataSaveInterval;
@@ -22,8 +22,8 @@ public class RewardCooldownSaveController extends BaseController {
 
     @Override
     protected void onControllerReload() {
-        this.stopTasks();
-        this.runSaveTask();
+        this.shutdown();
+        this.start();
     }
 
     @Override
@@ -37,6 +37,7 @@ public class RewardCooldownSaveController extends BaseController {
     }
 
     private void runSaveTask() {
-        this.addAsyncSecondsTask(this.dataService::saveDirtyData, this.dataSaveInterval);
+        long period = this.dataSaveInterval * 20L;
+        this.scheduler.runTaskTimerAsync(this.dataService::saveDirtyData, 0L, period);
     }
 }

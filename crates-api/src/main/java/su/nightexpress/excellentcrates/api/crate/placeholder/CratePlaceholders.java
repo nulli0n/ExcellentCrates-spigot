@@ -5,11 +5,12 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine.placeholder.PlaceholderApplier;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine.service.PluginAPI;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 
 @NullMarked
-public interface CratePlaceholders {
+public interface CratePlaceholders extends PluginAPI {
 
     TinyRegistry<CratePlaceholder> getPlaceholders();
 

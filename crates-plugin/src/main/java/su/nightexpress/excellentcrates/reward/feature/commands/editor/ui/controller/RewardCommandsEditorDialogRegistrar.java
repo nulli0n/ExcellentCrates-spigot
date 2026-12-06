@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.feature.commands.editor.ui.contro
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.reward.feature.commands.editor.ui.RewardCommandsEditorUIKeys;
 import su.nightexpress.excellentcrates.reward.feature.commands.editor.ui.RewardCommandsEditorUIController;
 import su.nightexpress.excellentcrates.reward.feature.commands.editor.ui.dialog.RewardCommandsPoolDeleteDialog;

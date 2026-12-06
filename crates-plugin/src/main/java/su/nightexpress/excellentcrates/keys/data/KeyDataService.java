@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.key.CrateKey;
 import su.nightexpress.excellentcrates.api.key.data.extension.KeyDataExtension;
 import su.nightexpress.excellentcrates.api.key.data.model.KeyBuilder;

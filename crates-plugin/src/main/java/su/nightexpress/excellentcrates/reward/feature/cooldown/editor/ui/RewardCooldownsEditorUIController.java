@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownSnapshot;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownType;
 import su.nightexpress.excellentcrates.api.reward.Reward;

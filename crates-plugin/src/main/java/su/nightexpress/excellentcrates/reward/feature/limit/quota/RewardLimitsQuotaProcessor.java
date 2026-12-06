@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.feature.limit.quota;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.common.limit.LimitRemaining;
 import su.nightexpress.excellentcrates.api.common.quota.QuotaThreshold;
 import su.nightexpress.excellentcrates.api.crate.Crate;

@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.reward.command.api;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.reward.command.RewardCommand;
 import su.nightexpress.excellentcrates.api.reward.command.RewardCommandsAPI;
 

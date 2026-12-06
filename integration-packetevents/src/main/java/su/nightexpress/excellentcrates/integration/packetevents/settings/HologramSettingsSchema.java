@@ -1,13 +1,16 @@
 package su.nightexpress.excellentcrates.integration.packetevents.settings;
 
+import org.bukkit.Color;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Display.Billboard;
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.bukkit.codec.BukkitColorCodec;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
 import su.nightexpress.nightcore.configuration.property.ConfigProperty;
 
 @NullMarked
+@Deprecated
 public final class HologramSettingsSchema {
 
     public static final ConfigProperty<Billboard> BILLBOARD = ConfigProperty.of(ConfigCodecs.forEnum(Billboard.class),
@@ -60,9 +63,9 @@ public final class HologramSettingsSchema {
         "[Default is true]"
     );
 
-    public static final ConfigProperty<int[]> BACKGROUND_COLOR = ConfigProperty.of(ConfigCodecs.INT_ARRAY,
+    public static final ConfigProperty<Color> BACKGROUND_COLOR = ConfigProperty.of(BukkitColorCodec.INSTANCE,
         "Hologram.BackgroundColor",
-        new int[]{64, 0, 0, 0},
+        Color.fromARGB(64, 0, 0, 0),
         "The background color, arranged by [A,R,G,B]. Where: A = Alpha (opacity), R = Red, G = Green, B = Blue.",
         "[Default is 64,0,0,0]"
     );

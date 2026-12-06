@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.animation.component.editor.ui;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.animation.component.editor.AnimationComponentEditorService;
 import su.nightexpress.excellentcrates.animation.component.editor.ui.dialog.context.AnimationComponentSelectionDialogContext;
 import su.nightexpress.excellentcrates.animation.component.editor.ui.menu.context.AnimationComponentMenuContext;
@@ -36,11 +36,11 @@ public class AnimationComponentEditorUIController {
         CrateReference crateRef = this.crateRegistry.createReference(crate);
         AnimationComponentMenuContext context = new AnimationComponentMenuContext(crateRef, hook, navigator);
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.uiService.openComponentMenu(player, context));
+        this.dispatcher.handleFeedback(player, crate, this.uiService.openComponentMenu(player, context));
     }
 
     public boolean onComponentMenuStateClick(Player player, Crate crate, CrateEditorHook hook, boolean newState) {
-        return this.dispatcher.handleFeedbackBase(player, crate, this.editorService.setComponentState(hook, newState));
+        return this.dispatcher.handleFeedback(player, crate, this.editorService.setComponentState(hook, newState));
     }
 
     public void onComponentMenuAnimationClick(Player player, Crate crate, CrateEditorHook hook, AdaptedKey currentKey,
@@ -50,14 +50,14 @@ public class AnimationComponentEditorUIController {
             crateRef, currentKey, hook
         );
 
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.uiService.showAnimationSelectionDialog(player, context, refreshUI)
         );
     }
 
     public boolean onSelectionDialogAnimationClick(Player player, Crate crate, CrateEditorHook hook,
                                                    AdaptedKey selectedKey) {
-        return this.dispatcher.handleFeedbackBase(player, crate,
+        return this.dispatcher.handleFeedback(player, crate,
             this.editorService.setComponentAnimationKey(hook, selectedKey)
         );
     }

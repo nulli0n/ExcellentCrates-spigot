@@ -6,8 +6,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.action.ProcessCallback;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.action.ProcessCallback;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateReference;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;

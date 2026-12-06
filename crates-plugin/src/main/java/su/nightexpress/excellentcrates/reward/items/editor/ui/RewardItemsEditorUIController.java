@@ -4,7 +4,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.dispatcher.RewardMessageDispatcher;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardEditorHook;

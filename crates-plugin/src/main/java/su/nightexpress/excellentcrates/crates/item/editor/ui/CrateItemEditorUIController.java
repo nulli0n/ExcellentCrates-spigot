@@ -4,10 +4,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.FeedbackHandler;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.FeedbackHandler;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.crates.item.editor.CrateItemEditorService;
 import su.nightexpress.excellentcrates.crates.item.editor.ui.dialog.context.CrateItemIconDialogContext;

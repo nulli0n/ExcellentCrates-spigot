@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.controlle
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.RewardLimitsEditorUIController;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.RewardLimitsEditorUIKeys;
 import su.nightexpress.excellentcrates.reward.feature.limit.editor.ui.dialog.RewardLimitOptionsDialog;

@@ -4,7 +4,7 @@ import org.bukkit.Color;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.common.preview.NameAndLore;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.reward.Reward;

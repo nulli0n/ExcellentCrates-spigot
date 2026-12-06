@@ -9,7 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.rarity.reward.RarityComponent;
 import su.nightexpress.excellentcrates.api.reward.Reward;

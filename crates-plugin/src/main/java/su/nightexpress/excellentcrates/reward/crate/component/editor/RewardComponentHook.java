@@ -5,8 +5,8 @@ import java.util.function.Consumer;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 

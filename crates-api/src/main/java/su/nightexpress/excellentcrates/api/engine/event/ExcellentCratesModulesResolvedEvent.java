@@ -3,9 +3,7 @@ package su.nightexpress.excellentcrates.api.engine.event;
 import org.bukkit.event.HandlerList;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
 
 @NullMarked
 /**
@@ -16,10 +14,8 @@ public class ExcellentCratesModulesResolvedEvent extends ExcellentCratesBootstra
 
     public static final HandlerList HANDLERS = new HandlerList();
 
-    public ExcellentCratesModulesResolvedEvent(ComponentBundle core,
-                                               ServiceRegistry services,
-                                               CoreDependencies dependencies) {
-        super(core, services, dependencies);
+    public ExcellentCratesModulesResolvedEvent(ServiceRegistry services) {
+        super(services);
     }
 
     @Override

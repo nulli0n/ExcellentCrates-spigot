@@ -5,7 +5,7 @@ import java.util.UUID;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.data.DataCacheService;
+import su.nightexpress.engine1.data.DataCacheService;
 import su.nightexpress.excellentcrates.api.reward.cooldown.RewardCooldownData;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardId;
 

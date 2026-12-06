@@ -2,11 +2,12 @@ package su.nightexpress.excellentcrates.keys;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.DatabaseClient;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine0.bootstrap.EngineServices;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
@@ -14,7 +15,6 @@ import su.nightexpress.excellentcrates.api.key.KeysAPI;
 import su.nightexpress.excellentcrates.api.key.dispatcher.KeyMessageDispatcher;
 import su.nightexpress.excellentcrates.api.key.placeholder.KeyPlaceholders;
 import su.nightexpress.excellentcrates.api.key.registry.KeyRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.keys.api.DefaultKeysAPI;
 import su.nightexpress.excellentcrates.keys.balance.KeyBalanceBootstrapContext;
 import su.nightexpress.excellentcrates.keys.command.KeyCommandBootstrapContext;
@@ -36,19 +36,20 @@ import su.nightexpress.excellentcrates.keys.storage.KeyStorageBootstrapContext;
 import su.nightexpress.nightcore.userdata.UserDataManager;
 
 @NullMarked
-public final class KeysModuleBootstrap extends CrateModuleBootstrap {
+public final class KeysModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        DatabaseClient databaseClient = dependencies.databaseClient();
-        UserDataManager userDataService = dependencies.userService();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        DatabaseClient databaseClient = services.require(CoreServices.DATABASE);
+        UserDataManager userDataService = services.require(EngineServices.USER_DATA);
 
-        CrateRegistry crates = dependencies.crateRegistry();
+        CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
         KeyRegistry keys = new KeyRepository();
         KeyPlaceholders placeholders = new KeyPlaceholderService();
-        KeyMessageDispatcher dispatcher = new DefaultKeyMessageDispatcher(dependencies.dispatcher(), placeholders);
+        KeyMessageDispatcher dispatcher = new DefaultKeyMessageDispatcher(services.require(
+            CoreServices.MESSAGE_DISPATCHER), placeholders);
 
         plugin.injectLang(KeyLang.class);
         plugin.registerPermissions(KeyPerms.ROOT);
@@ -135,7 +136,7 @@ public final class KeysModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new KeysModule();
     }
 }

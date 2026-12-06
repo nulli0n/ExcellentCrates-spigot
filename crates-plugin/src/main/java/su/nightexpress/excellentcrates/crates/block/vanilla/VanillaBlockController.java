@@ -15,8 +15,8 @@ import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.block.BlockAPI;
 import su.nightexpress.excellentcrates.api.crate.block.handler.HandlerResult;
@@ -24,7 +24,7 @@ import su.nightexpress.excellentcrates.api.crate.block.interact.BlockInteraction
 import su.nightexpress.excellentcrates.crates.block.vanilla.provider.VanillaBlockProvider;
 
 @NullMarked
-public class VanillaBlockController extends BaseController {
+public class VanillaBlockController extends BaseEventController {
 
     private final BlockAPI blocksAPI;
 

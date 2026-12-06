@@ -5,8 +5,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ProcessCallback;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ProcessCallback;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.batch.BatchSelectionHandler;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
@@ -41,7 +41,7 @@ public class BatchUIController implements BatchSelectionHandler {
         Identifier crateId = crate.id();
         AtomicBoolean isChosen = new AtomicBoolean(false);
 
-        return this.dispatcher.handleFeedbackBase(player, crate, this.uiService.openAmountSelectionMenu(player,
+        return this.dispatcher.handleFeedback(player, crate, this.uiService.openAmountSelectionMenu(player,
             new BatchAmountSelectionMenuContext(
                 crateId, maxAllowed, isChosen, callback::cancel, selectedAmount -> {
                     if (selectedAmount > maxAllowed) {

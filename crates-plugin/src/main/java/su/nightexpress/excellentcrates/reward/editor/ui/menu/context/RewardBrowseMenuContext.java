@@ -4,8 +4,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.engine.ui.menu.BackwardSupport;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardSupport;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateReference;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.RewardComponentHook;
 

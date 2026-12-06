@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.effect.crate.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.effect.crate.editor.ui.dialog.context.EffectComponentSelectionDialogContext;
 import su.nightexpress.excellentcrates.effect.crate.editor.ui.menu.context.EffectComponentEditorMainMenuContext;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;

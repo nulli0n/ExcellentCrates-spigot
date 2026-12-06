@@ -6,7 +6,7 @@ import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.data.extension.CrateDataExtension;
 
 @NullMarked
-public interface CrateDataAPI {
+public interface CrateDataAPI extends CrateDirtyTracker {
 
     void registerExtension(CrateDataExtension extension);
 

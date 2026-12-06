@@ -3,9 +3,9 @@ package su.nightexpress.excellentcrates.keys.common.base.editor;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.key.editor.KeyEditorExtension;
 import su.nightexpress.excellentcrates.api.key.registry.KeyRegistry;

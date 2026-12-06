@@ -6,9 +6,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
@@ -35,10 +35,10 @@ public class BlockEditorUIController {
         this.dispatcher = dispatcher;
     }
 
-    public void onCrateEditorBlockComponentClick(Player player,
-                                                 Identifier crateId,
-                                                 CrateEditorHook context,
-                                                 BackwardNavigator backwardNavigator) {
+    public void onExtensionClick(Player player,
+                                 Identifier crateId,
+                                 CrateEditorHook context,
+                                 BackwardNavigator backwardNavigator) {
         BlockSettingsMenuContext menuContext = new BlockSettingsMenuContext(crateId, context, backwardNavigator);
 
         this.dispatcher.handleFeedback(player, this.uiService.openComponentMenu(player, menuContext));
@@ -48,7 +48,7 @@ public class BlockEditorUIController {
                                              Consumer<ItemStack> callback) {
         ActionResult result = this.itemService.assignCrateToBlockItem(crate, itemStack, callback);
 
-        return this.dispatcher.handleFeedbackBase(player, crate, result);
+        return this.dispatcher.handleFeedback(player, crate, result);
     }
 
     public void onComponentMenuUnlinkClick(Player player, BlockSettingsMenuContext context, Runnable refreshUI) {

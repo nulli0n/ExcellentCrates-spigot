@@ -17,15 +17,15 @@ import com.nexomc.nexo.api.events.furniture.NexoFurnitureBreakEvent;
 import com.nexomc.nexo.api.events.furniture.NexoFurnitureInteractEvent;
 import com.nexomc.nexo.api.events.furniture.NexoFurniturePlaceEvent;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.block.BlockAPI;
 import su.nightexpress.excellentcrates.api.crate.block.handler.HandlerResult;
 import su.nightexpress.excellentcrates.api.crate.block.interact.BlockInteractionType;
 
 @NullMarked
-public class NexoBlockController extends BaseController {
+public class NexoBlockController extends BaseEventController {
 
     private final BlockAPI blocksAPI;
 

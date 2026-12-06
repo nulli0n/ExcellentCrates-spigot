@@ -8,7 +8,7 @@ import org.jspecify.annotations.NullMarked;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.api.crate.open.OpenActionsComponent;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
 import su.nightexpress.excellentcrates.crates.open.lang.CrateOpeningLang;
 

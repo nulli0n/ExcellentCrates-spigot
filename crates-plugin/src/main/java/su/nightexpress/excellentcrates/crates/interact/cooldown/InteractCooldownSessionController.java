@@ -5,11 +5,11 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 
 @NullMarked
-public class InteractCooldownSessionController extends BaseController {
+public class InteractCooldownSessionController extends BaseEventController {
 
     private final InteractCooldownService cooldownService;
 

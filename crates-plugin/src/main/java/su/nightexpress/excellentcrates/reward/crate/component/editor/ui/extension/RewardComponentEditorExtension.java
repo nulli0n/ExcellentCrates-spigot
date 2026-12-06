@@ -5,11 +5,9 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.api.reward.crate.CrateRewardsComponent;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.ui.RewardComponentEditorUIController;
 import su.nightexpress.excellentcrates.reward.crate.component.lang.RewardComponentLang;
@@ -37,8 +35,8 @@ public class RewardComponentEditorExtension implements CrateEditorExtension {
     }
 
     @Override
-    public MenuItem createButton(Crate crate, CrateEditorHook hook, BackwardNavigator navigator, int slot) {
-        CrateRewardsComponent component = crate.getComponentOrNull(CrateComponentKeys.REWARDS);
+    public MenuItem createButton(CrateEditorContext editorContext, int slot) {
+        CrateRewardsComponent component = editorContext.crate().getComponentOrNull(CrateComponentKeys.REWARDS);
         int total = component == null ? 0 : component.getRewardByIdMap().size();
 
         return MenuItem.button()
@@ -50,16 +48,16 @@ public class RewardComponentEditorExtension implements CrateEditorExtension {
                         .with(CommonPlaceholders.GENERIC_AMOUNT, () -> NumberUtil.format(total))
                     )
                 )
-                .action(ctx -> this.click(ctx, crate, hook, navigator))
+                .action(ctx -> this.click(ctx, editorContext))
                 .build()
             )
             .slots(slot)
             .build();
     }
 
-    private void click(ActionContext context, Crate crate, CrateEditorHook hook, BackwardNavigator navigator) {
+    private void click(ActionContext context, CrateEditorContext ctx) {
         Player player = context.getPlayer();
 
-        this.controller.onExtensionClick(player, crate, hook, navigator);
+        this.controller.onExtensionClick(player, ctx.crate(), ctx.hook(), ctx.navigator());
     }
 }

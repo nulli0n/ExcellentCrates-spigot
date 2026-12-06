@@ -8,9 +8,9 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import su.nightexpress.engine.data.DirtyTracker;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.data.DirtyTracker;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.data.extension.CrateDataExtension;
 import su.nightexpress.excellentcrates.api.crate.data.model.CrateBuilder;

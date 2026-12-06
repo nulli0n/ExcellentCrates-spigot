@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.core.settings;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 
 @NullMarked
 public class SettingsProvider<T> implements ReadOnlySettings<T> {

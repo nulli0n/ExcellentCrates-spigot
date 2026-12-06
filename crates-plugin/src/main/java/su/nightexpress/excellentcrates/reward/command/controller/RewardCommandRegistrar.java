@@ -4,8 +4,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine.component.PluginComponent;
-import su.nightexpress.engine.registry.TinyRegistry;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.registry.TinyRegistry;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.reward.command.RewardCommand;
 import su.nightexpress.excellentcrates.reward.config.settings.RewardCoreSettings;

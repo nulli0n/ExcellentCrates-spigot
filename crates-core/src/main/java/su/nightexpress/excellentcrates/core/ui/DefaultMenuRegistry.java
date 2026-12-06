@@ -9,9 +9,9 @@ import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.ui.menu.MenuKey;
-import su.nightexpress.engine.ui.menu.MenuRegistry;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuRegistry;
 import su.nightexpress.excellentcrates.core.lang.Lang;
 import su.nightexpress.nightcore.ui.inventory.menu.AbstractObjectMenu;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;

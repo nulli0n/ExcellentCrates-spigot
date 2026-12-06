@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.id.IdentifierParser;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.data.extension.RewardDataExtension;
 import su.nightexpress.excellentcrates.api.reward.data.model.RewardBase;

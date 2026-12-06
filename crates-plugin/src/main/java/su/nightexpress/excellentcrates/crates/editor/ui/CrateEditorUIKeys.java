@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.crates.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.crates.editor.ui.dialog.context.CrateCreationDialogContext;
 import su.nightexpress.excellentcrates.crates.editor.ui.dialog.context.CrateDeletionDialogContext;
 import su.nightexpress.excellentcrates.crates.editor.ui.menu.context.CrateBrowseMenuContext;

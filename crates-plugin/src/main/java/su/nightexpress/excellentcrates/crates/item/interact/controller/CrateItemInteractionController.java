@@ -16,8 +16,8 @@ import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.item.interact.ItemInteractionResult;
 import su.nightexpress.excellentcrates.api.crate.item.interact.ItemInteractionType;
@@ -25,7 +25,7 @@ import su.nightexpress.excellentcrates.crates.item.CrateItemService;
 import su.nightexpress.excellentcrates.crates.item.interact.CrateItemInteractionHandler;
 
 @NullMarked
-public class CrateItemInteractionController extends BaseController {
+public class CrateItemInteractionController extends BaseEventController {
 
     private final CrateItemService            itemService;
     private final CrateItemInteractionHandler handler;

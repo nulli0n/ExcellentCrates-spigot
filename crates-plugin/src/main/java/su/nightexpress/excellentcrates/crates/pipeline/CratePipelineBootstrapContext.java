@@ -4,8 +4,8 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.registry.SimpleRegistry;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.SimpleRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineAPI;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineExecutor;

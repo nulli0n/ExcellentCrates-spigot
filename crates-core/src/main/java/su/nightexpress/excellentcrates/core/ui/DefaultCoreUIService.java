@@ -4,10 +4,10 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.engine.ui.menu.MenuKey;
-import su.nightexpress.engine.ui.menu.MenuRegistry;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.CoreUIService;
+import su.nightexpress.engine1.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuRegistry;
 import su.nightexpress.excellentcrates.core.lang.Lang;
 import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;

@@ -2,10 +2,10 @@ package su.nightexpress.excellentcrates.rarity;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.rarity.Rarity;
@@ -13,7 +13,6 @@ import su.nightexpress.excellentcrates.api.rarity.reward.RarityComponent;
 import su.nightexpress.excellentcrates.api.reward.component.RewardComponentKeys;
 import su.nightexpress.excellentcrates.api.reward.dispatcher.RewardMessageDispatcher;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.rarity.api.RarityAPIProvider;
 import su.nightexpress.excellentcrates.rarity.data.RarityDataConfiguration;
 import su.nightexpress.excellentcrates.rarity.data.RarityDataService;
@@ -29,12 +28,12 @@ import su.nightexpress.excellentcrates.rarity.reward.sort.RewardRarityWeightSort
 import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
 
 @NullMarked
-public class RarityModuleBootstrap extends CrateModuleBootstrap {
+public class RarityModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
 
         plugin.injectLang(RarityLang.class);
 
@@ -72,7 +71,7 @@ public class RarityModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new RarityModule();
     }
 }

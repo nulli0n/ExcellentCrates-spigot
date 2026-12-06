@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
@@ -45,7 +45,7 @@ public class RewardComponentEditorUIController {
             hook, crateRef, navigator
         );
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.uiService.openRewardsMenu(player, menuContext));
+        this.dispatcher.handleFeedback(player, crate, this.uiService.openRewardsMenu(player, menuContext));
     }
 
     public void onSettingsRewardsClick(Player player, RewardComponentSettingsMenuContext currentContext) {
@@ -54,14 +54,14 @@ public class RewardComponentEditorUIController {
         if (crate == null) return;
 
         BackwardNavigator navigator = user -> {
-            this.dispatcher.handleFeedbackBase(user, crate, this.uiService.openRewardsMenu(user, currentContext));
+            this.dispatcher.handleFeedback(user, crate, this.uiService.openRewardsMenu(user, currentContext));
         };
 
         RewardComponentHook hook = new RewardComponentHook(currentContext.hook(), editorService);
         RewardBrowseMenuContext menuContext = new RewardBrowseMenuContext(new AtomicBoolean(), hook, crateRef,
             navigator);
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.editorUIService.openBrowseMenu(player, menuContext));
+        this.dispatcher.handleFeedback(player, crate, this.editorUIService.openBrowseMenu(player, menuContext));
     }
 
     public void onSettingsRollCountClick(Player player, RewardComponentSettingsMenuContext currentContext,
@@ -75,7 +75,7 @@ public class RewardComponentEditorUIController {
 
         RewardRollCountDialogContext context = new RewardRollCountDialogContext(hook, crateRef, currentAmount);
 
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.uiService.showRewardsAmountDialog(player, context, refreshUI)
         );
     }
@@ -84,7 +84,7 @@ public class RewardComponentEditorUIController {
         Crate crate = context.crateRef().get();
         CrateEditorHook hook = context.hook();
 
-        return crate != null && this.dispatcher.handleFeedbackBase(player, crate,
+        return crate != null && this.dispatcher.handleFeedback(player, crate,
             this.editorService.setRequiredAmount(hook, rollCount)
         );
     }

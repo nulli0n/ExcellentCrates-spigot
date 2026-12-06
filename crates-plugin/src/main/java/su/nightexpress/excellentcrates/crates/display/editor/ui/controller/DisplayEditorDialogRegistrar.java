@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.crates.display.editor.ui.controller;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.crates.display.editor.ui.CrateDisplayEditorUIKeys;
 import su.nightexpress.excellentcrates.crates.display.editor.ui.DisplayEditorUIController;
 import su.nightexpress.excellentcrates.crates.display.editor.ui.dialog.CrateDisplayLoreDialog;

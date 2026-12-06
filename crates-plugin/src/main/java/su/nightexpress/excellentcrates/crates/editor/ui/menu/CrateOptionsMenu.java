@@ -18,13 +18,15 @@ import org.bukkit.inventory.MenuType;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.registry.TinyRegistry;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.registry.TinyRegistry;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
-import su.nightexpress.excellentcrates.api.crate.data.extension.PositionedExtension;
 import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.data.extension.PositionedExtension;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
+import su.nightexpress.excellentcrates.api.crate.registry.CrateReference;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIController;
@@ -139,7 +141,8 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
     private void renderExtensions(Player player, Crate crate, Inventory inventory, CrateOptionsMenuContext menuContext,
                                   List<MenuItem> items) {
         Identifier crateId = crate.id();
-        CrateEditorHook hook = modifier -> controller.onExtensionModify(player, crateId, modifier);
+        CrateReference crateRef = this.registry.createReference(crate);
+        CrateEditorHook hook = modifier -> this.controller.onExtensionModify(player, crateId, modifier);
 
         BackwardNavigator backToCrateSettings = user -> {
             this.controller.backToCrateSettings(user, crateId, menuContext.backwardNavigator());
@@ -147,6 +150,8 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
 
         List<CrateEditorExtension> unpositionedExtensions = new ArrayList<>();
         Set<Integer> occupiedSlots = new HashSet<>();
+
+        CrateEditorContext editorContext = new CrateEditorContext(crate, crateRef, hook, backToCrateSettings);
 
         this.extensions.forEach(extension -> {
             if (extension instanceof PositionedExtension positioned) {
@@ -156,7 +161,7 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
                     return;
                 }
 
-                items.add(extension.createButton(crate, hook, backToCrateSettings, slot));
+                items.add(extension.createButton(editorContext, slot));
                 occupiedSlots.add(slot);
                 return;
             }
@@ -172,7 +177,7 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
             CrateEditorExtension extension = unpositionedExtensions.get(index);
             int slot = EXTENSION_SLOTS[index];
 
-            items.add(extension.createButton(crate, hook, backToCrateSettings, slot));
+            items.add(extension.createButton(editorContext, slot));
         }
     }
 

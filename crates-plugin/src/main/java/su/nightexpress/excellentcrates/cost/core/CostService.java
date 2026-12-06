@@ -6,9 +6,9 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.IdentifiableRegistry;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.cost.type.CostDisplayProvider;
 import su.nightexpress.excellentcrates.api.cost.type.CostLogicProvider;
 import su.nightexpress.excellentcrates.api.cost.type.CostOption;

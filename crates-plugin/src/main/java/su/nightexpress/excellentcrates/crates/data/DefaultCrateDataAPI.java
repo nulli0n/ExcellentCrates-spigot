@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.crates.data;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.data.CrateDataAPI;
 import su.nightexpress.excellentcrates.api.crate.data.extension.CrateDataExtension;

@@ -2,13 +2,14 @@ package su.nightexpress.excellentcrates.reward;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.DatabaseClient;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
+import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelinePhase;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStageOrder;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
@@ -18,7 +19,6 @@ import su.nightexpress.excellentcrates.api.reward.grant.RewardGrantOrder;
 import su.nightexpress.excellentcrates.api.reward.placeholder.RewardPlaceholders;
 import su.nightexpress.excellentcrates.api.reward.quota.RewardQuotaOrder;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.reward.broadcast.RewardBroadcastBootstrapContext;
 import su.nightexpress.excellentcrates.reward.command.RewardCommandBootstrapContext;
 import su.nightexpress.excellentcrates.reward.config.RewardsConfigBootstrapContext;
@@ -41,21 +41,22 @@ import su.nightexpress.excellentcrates.reward.selectable.SelectiveUIBootstrapCon
 import su.nightexpress.excellentcrates.reward.selectable.component.SelectiveComponentBootstrapContext;
 
 @NullMarked
-public class RewardsModuleBootstrap extends CrateModuleBootstrap {
+public class RewardsModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        DatabaseClient databaseClient = dependencies.databaseClient();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        DatabaseClient databaseClient = services.require(CoreServices.DATABASE);
 
-        CrateRegistry crates = dependencies.crateRegistry();
-        CratePlaceholders cratePlaceholders = dependencies.cratePlaceholders();
+        CrateMessageDispatcher crateDispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
+        CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
+        CratePlaceholders cratePlaceholders = services.require(CoreServices.CRATE_PLACEHOLDERS);
 
         RewardRegistry rewards = new DefaultRewardRegistry();
         RewardPlaceholders rewardPlaceholders = new RewardPlaceholderService();
         RewardMessageDispatcher dispatcher = new DefaultRewardMessageDispatcher(
-            dependencies.dispatcher(), rewardPlaceholders
+            crateDispatcher, rewardPlaceholders
         );
 
         RewardsConfigBootstrapContext configContext = new RewardsConfigBootstrapContext(plugin);
@@ -284,7 +285,7 @@ public class RewardsModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new RewardsModule();
     }
 }

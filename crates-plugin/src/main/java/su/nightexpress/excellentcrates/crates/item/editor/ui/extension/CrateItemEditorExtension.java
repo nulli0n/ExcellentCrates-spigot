@@ -4,10 +4,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.api.crate.item.ICrateItemFactory;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;
 import su.nightexpress.excellentcrates.crates.item.editor.ui.CrateItemEditorUIController;
@@ -34,26 +32,23 @@ public class CrateItemEditorExtension implements CrateEditorExtension {
     }
 
     @Override
-    public MenuItem createButton(Crate crate, CrateEditorHook hook, BackwardNavigator backToCrateSettings,
-                                 int slot) {
-
+    public MenuItem createButton(CrateEditorContext editorContext, int slot) {
         return MenuItem.button()
             .defaultState(ItemState.builder()
-                .icon(this.renderer.renderCrateIcon(crate)
+                .icon(this.renderer.renderCrateIcon(editorContext.crate())
                     .hideAllComponents()
                     .localized(CrateEditorLang.UI_INVENTORY_CRATE_OPTIONS_BUTTON_ITEM)
                 )
-                .action(context -> this.click(context, crate, hook, backToCrateSettings))
+                .action(context -> this.click(context, editorContext))
                 .build()
             )
             .slots(slot)
             .build();
     }
 
-    private void click(ActionContext context, Crate crate, CrateEditorHook hook,
-                       BackwardNavigator backToCrateSettings) {
+    private void click(ActionContext context, CrateEditorContext ctx) {
         Player player = context.getPlayer();
 
-        this.controller.onExtensionClick(player, crate.id(), hook, backToCrateSettings);
+        this.controller.onExtensionClick(player, ctx.crate().id(), ctx.hook(), ctx.navigator());
     }
 }

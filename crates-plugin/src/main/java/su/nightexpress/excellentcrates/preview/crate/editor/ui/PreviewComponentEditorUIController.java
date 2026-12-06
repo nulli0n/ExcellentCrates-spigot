@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.preview.crate.editor.ui;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
@@ -38,11 +38,11 @@ public class PreviewComponentEditorUIController {
             crateRef, hook, navigator
         );
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.uiService.openMainMenu(player, context));
+        this.dispatcher.handleFeedback(player, crate, this.uiService.openMainMenu(player, context));
     }
 
     public boolean onComponentMenuStateClick(Player player, Crate crate, CrateEditorHook hook, boolean newState) {
-        return this.dispatcher.handleFeedbackBase(player, crate, this.editorService.setComponentState(hook, newState));
+        return this.dispatcher.handleFeedback(player, crate, this.editorService.setComponentState(hook, newState));
     }
 
     public void onComponentMenuPreviewClick(Player player, Crate crate, CrateEditorHook hook, AdaptedKey currentKey,
@@ -52,14 +52,14 @@ public class PreviewComponentEditorUIController {
             crateRef, currentKey, hook
         );
 
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.uiService.showSelectionDialog(player, context, refreshUI)
         );
     }
 
     public boolean onSelectionDialogPreviewClick(Player player, Crate crate, CrateEditorHook hook,
                                                  AdaptedKey selectedKey) {
-        return this.dispatcher.handleFeedbackBase(player, crate,
+        return this.dispatcher.handleFeedback(player, crate,
             this.editorService.setComponentPreviewKey(hook, selectedKey)
         );
     }

@@ -7,10 +7,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.id.IdentifierParser;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateReference;
 import su.nightexpress.excellentcrates.api.reward.Reward;
@@ -77,13 +77,13 @@ public class RewardEditorUIController {
         if (crate == null) return;
 
         BackwardNavigator navigator = user -> {
-            this.dispatcher.handleFeedbackBase(user, crate, this.uiService.openBrowseMenu(user, currentContext, page));
+            this.dispatcher.handleFeedback(user, crate, this.uiService.openBrowseMenu(user, currentContext, page));
         };
 
         RewardComponentHook hook = currentContext.hook();
         RewardOptionsMenuContext context = new RewardOptionsMenuContext(hook, crateRef, rewardRef, navigator);
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.uiService.openOptionsMenu(player, context));
+        this.dispatcher.handleFeedback(player, crate, this.uiService.openOptionsMenu(player, context));
     }
 
     public boolean onBrowseMenuManualCreationClick(Player player, RewardBrowseMenuContext currentContext,
@@ -106,7 +106,7 @@ public class RewardEditorUIController {
         RewardManualCreationDialogContext createContext = new RewardManualCreationDialogContext(hook, crateRef, idName,
             itemStack);
 
-        return this.dispatcher.handleFeedbackBase(player, crate,
+        return this.dispatcher.handleFeedback(player, crate,
             this.uiService.openCreationDialog(player, createContext, refreshUI)
         );
     }
@@ -140,7 +140,7 @@ public class RewardEditorUIController {
         if (crate == null) return;
 
         RewardSortDialogContext dialogContext = new RewardSortDialogContext(hook, crateRef);
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.uiService.showSortDialog(player, dialogContext, refreshUI)
         );
     }
@@ -174,7 +174,7 @@ public class RewardEditorUIController {
             crateRef, rewardRef, currentWeight
         );
 
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.uiService.showRewardWeightDialog(player, dialogContext, refreshUI)
         );
     }
@@ -229,7 +229,7 @@ public class RewardEditorUIController {
 
         RewardId id = new RewardId(crateId, rewardId);
 
-        this.dispatcher.handleFeedbackBase(player, crate,
+        this.dispatcher.handleFeedback(player, crate,
             this.editorService.createReward(player, hook, crate, id, result)
         );
     }
@@ -248,7 +248,7 @@ public class RewardEditorUIController {
         Reward reward = rewardRef.get();
         if (reward == null) return false;
 
-        return crate != null && this.dispatcher.handleFeedbackBase(player, crate,
+        return crate != null && this.dispatcher.handleFeedback(player, crate,
             this.editorService.setCrateRewardWeight(reward.id(), weight)
         );
     }
@@ -258,7 +258,7 @@ public class RewardEditorUIController {
         Crate crate = context.crateRef().get();
         RewardComponentHook hook = context.hook();
 
-        return crate != null && this.dispatcher.handleFeedbackBase(player, crate,
+        return crate != null && this.dispatcher.handleFeedback(player, crate,
             this.editorService.sortRewards(hook, crate, sorterId, invert)
         );
     }

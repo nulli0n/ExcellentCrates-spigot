@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.api.crate.block;
 import org.bukkit.Location;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 
 @NullMarked

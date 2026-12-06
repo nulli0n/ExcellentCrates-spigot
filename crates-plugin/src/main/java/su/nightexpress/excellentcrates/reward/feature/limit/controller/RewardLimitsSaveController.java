@@ -2,14 +2,14 @@ package su.nightexpress.excellentcrates.reward.feature.limit.controller;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine.component.BaseTaskController;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.reward.feature.limit.db.RewardLimitCachedDataService;
 import su.nightexpress.excellentcrates.reward.feature.limit.db.RewardLimitSettings;
 
 @NullMarked
-public class RewardLimitsSaveController extends BaseController {
+public class RewardLimitsSaveController extends BaseTaskController {
 
     private final RewardLimitCachedDataService          dataService;
     private final ReadOnlySettings<RewardLimitSettings> settings;
@@ -24,8 +24,8 @@ public class RewardLimitsSaveController extends BaseController {
 
     @Override
     protected void onControllerReload() {
-        this.stopTasks();
-        this.runSaveTask();
+        this.shutdown();
+        this.start();
     }
 
     @Override
@@ -39,6 +39,7 @@ public class RewardLimitsSaveController extends BaseController {
     }
 
     private void runSaveTask() {
-        this.addAsyncSecondsTask(this.dataService::saveDirtyData, this.settings.get().dataSaveInterval());
+        long period = this.settings.get().dataSaveInterval() * 20L;
+        this.scheduler.runTaskTimerAsync(this.dataService::saveDirtyData, 0L, period);
     }
 }

@@ -10,7 +10,7 @@ import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.block.crate.BlockComponent;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePositionRegistry;
@@ -22,7 +22,7 @@ import su.nightexpress.nightcore.bridge.key.AdaptedKey;
 import su.nightexpress.nightcore.util.geodata.pos.ChunkPos;
 
 @NullMarked
-public class CratePositionWorldController extends BaseController {
+public class CratePositionWorldController extends BaseEventController {
 
     private final CrateRegistry         crateRegistry;
     private final CratePositionRegistry positionRegistry;

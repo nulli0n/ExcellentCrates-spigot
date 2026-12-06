@@ -7,8 +7,8 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.engine.ui.menu.BackwardSupport;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardSupport;
 
 @NullMarked
 public record CostOptionsMenuContext(Identifier crateId,

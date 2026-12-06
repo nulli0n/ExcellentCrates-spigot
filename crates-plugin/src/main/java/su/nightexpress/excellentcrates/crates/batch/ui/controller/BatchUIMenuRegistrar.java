@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.crates.batch.ui.controller;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.BasePluginComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.crates.batch.ui.BatchUIKeys;
 import su.nightexpress.excellentcrates.crates.batch.ui.menu.BatchAmountSelectionMenu;

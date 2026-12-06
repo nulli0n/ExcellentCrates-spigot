@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.editor;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.IdentifiableRegistry;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardEditorAPI;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardEditorExtension;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardSorter;

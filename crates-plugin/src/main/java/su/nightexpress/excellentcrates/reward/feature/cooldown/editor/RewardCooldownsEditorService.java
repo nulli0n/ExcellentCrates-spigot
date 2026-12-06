@@ -4,7 +4,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownSnapshot;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownType;
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownOptions;
 import su.nightexpress.excellentcrates.api.reward.component.RewardComponentKeys;
 import su.nightexpress.excellentcrates.api.reward.cooldown.RewardCooldownComponent;

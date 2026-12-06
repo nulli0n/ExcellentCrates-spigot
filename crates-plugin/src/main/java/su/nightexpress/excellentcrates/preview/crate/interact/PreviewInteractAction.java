@@ -3,10 +3,10 @@ package su.nightexpress.excellentcrates.preview.crate.interact;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.FeedbackHandler;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.FeedbackHandler;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.interact.action.InteractAction;
 import su.nightexpress.excellentcrates.api.crate.interact.context.CrateInteractContext;

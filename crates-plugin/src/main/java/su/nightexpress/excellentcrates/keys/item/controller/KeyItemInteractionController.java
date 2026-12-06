@@ -16,12 +16,12 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.ShapelessRecipe;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.keys.item.KeyItemService;
 
 @NullMarked
-public class KeyItemInteractionController extends BaseController {
+public class KeyItemInteractionController extends BaseEventController {
 
     private final KeyItemService itemService;
 

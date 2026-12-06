@@ -2,14 +2,14 @@ package su.nightexpress.excellentcrates.crates.data.controller;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine.component.BaseTaskController;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.crates.config.settings.CrateCoreSettings;
 import su.nightexpress.excellentcrates.crates.data.CrateDataService;
 
 @NullMarked
-public class CrateDataSaveController extends BaseController {
+public class CrateDataSaveController extends BaseTaskController {
 
     private final CrateDataService                    dataService;
     private final ReadOnlySettings<CrateCoreSettings> settings;
@@ -39,7 +39,8 @@ public class CrateDataSaveController extends BaseController {
     }
 
     private void runSaveTask() {
-        this.addAsyncSecondsTask(this::save, this.settings.get().dataSaveInterval());
+        long period = this.settings.get().dataSaveInterval() * 20L;
+        this.scheduler.runTaskTimerAsync(this::save, 0L, period);
     }
 
     private void save() {

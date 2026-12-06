@@ -5,6 +5,7 @@ import java.util.List;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponent;
+import su.nightexpress.excellentcrates.api.crate.hologram.HologramSettings;
 
 @NullMarked
 public interface HologramComponent extends CrateComponent {
@@ -20,4 +21,8 @@ public interface HologramComponent extends CrateComponent {
     HologramOffset getOffset();
 
     void setOffset(HologramOffset offset);
+
+    HologramSettings getSettings();
+
+    void setSettings(HologramSettings settings);
 }

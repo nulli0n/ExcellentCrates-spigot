@@ -2,16 +2,15 @@ package su.nightexpress.excellentcrates.effect;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
 import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.effect.crate.component.EffectComponentBootstrapContext;
 import su.nightexpress.excellentcrates.effect.crate.editor.EffectComponentEditorBootstrapContext;
 import su.nightexpress.excellentcrates.effect.data.EffectDataBootstrapContext;
@@ -21,15 +20,15 @@ import su.nightexpress.excellentcrates.effect.model.EffectModelBootstrapContext;
 import su.nightexpress.excellentcrates.effect.registry.DefaultEffectRegistry;
 
 @NullMarked
-public class EffectsModuleBootstrap extends CrateModuleBootstrap {
+public class EffectsModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        CrateMessageDispatcher dispatcher = dependencies.dispatcher();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        CrateMessageDispatcher dispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
 
-        CrateRegistry crateRegistry = dependencies.crateRegistry();
+        CrateRegistry crateRegistry = services.require(CoreServices.CRATE_REGISTRY);
         EffectRegistry effectRegistry = new DefaultEffectRegistry();
 
         plugin.injectLang(EffectsLang.class);
@@ -73,7 +72,7 @@ public class EffectsModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new EffectsModule();
     }
 }

@@ -5,7 +5,7 @@ import java.util.Comparator;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.text.StringRef;
+import su.nightexpress.engine.text.StringReference;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardSorter;
@@ -22,8 +22,8 @@ public class RewardIdSorter implements RewardSorter {
     }
 
     @Override
-    public StringRef getName() {
-        return StringRef.localized(RewardEditorLang.SORTER_ID);
+    public StringReference getName() {
+        return RewardEditorLang.SORTER_ID::text;
     }
 
     @Override

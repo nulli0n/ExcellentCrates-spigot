@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.crates.batch.pipeline;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.batch.BatchPipelineComponent;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineChain;

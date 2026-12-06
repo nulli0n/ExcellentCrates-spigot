@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.reward.crate.component.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.ui.dialog.context.RewardRollCountDialogContext;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.ui.menu.context.RewardComponentSettingsMenuContext;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;

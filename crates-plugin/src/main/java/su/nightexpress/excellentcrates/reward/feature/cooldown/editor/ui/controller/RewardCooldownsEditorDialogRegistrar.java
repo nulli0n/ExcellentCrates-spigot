@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.contro
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.RewardCooldownsEditorUIController;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.RewardCooldownsEditorUIKeys;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.dialog.RewardCooldownsSettingsDialog;

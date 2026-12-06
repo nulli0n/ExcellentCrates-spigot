@@ -7,9 +7,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.data.cache.CacheStrategy;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.data.cache.CacheStrategy;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.key.CrateKey;
 import su.nightexpress.excellentcrates.api.key.balance.IKeyBalance;

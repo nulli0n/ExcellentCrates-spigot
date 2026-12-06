@@ -5,9 +5,9 @@ import java.util.UUID;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.FeedbackHandler;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.FeedbackHandler;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.commands.RewardCommandExecutionMode;
 import su.nightexpress.excellentcrates.api.reward.commands.RewardCommandPool;

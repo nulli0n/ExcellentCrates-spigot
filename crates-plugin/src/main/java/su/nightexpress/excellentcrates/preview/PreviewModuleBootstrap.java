@@ -2,17 +2,16 @@ package su.nightexpress.excellentcrates.preview;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
 import su.nightexpress.excellentcrates.api.preview.PreviewRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.preview.crate.command.CratePreviewCommand;
 import su.nightexpress.excellentcrates.preview.crate.component.PreviewComponentBootstrapContext;
 import su.nightexpress.excellentcrates.preview.crate.editor.PreviewComponentEditorBootstrapContext;
@@ -24,16 +23,16 @@ import su.nightexpress.excellentcrates.preview.permission.PreviewPerms;
 import su.nightexpress.excellentcrates.preview.view.PreviewViewService;
 
 @NullMarked
-public final class PreviewModuleBootstrap extends CrateModuleBootstrap {
+public final class PreviewModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        CrateMessageDispatcher dispatcher = dependencies.dispatcher();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        CrateMessageDispatcher dispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
 
-        CrateRegistry crates = dependencies.crateRegistry();
-        CratePlaceholders cratePlaceholders = dependencies.cratePlaceholders();
+        CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
+        CratePlaceholders cratePlaceholders = services.require(CoreServices.CRATE_PLACEHOLDERS);
         PreviewRegistry previewRegistry = new DefaultPreviewRegistry();
 
         plugin.injectLang(PreviewLang.class);
@@ -80,7 +79,7 @@ public final class PreviewModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new PreviewModule();
     }
 }

@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.crates.cooldown.editor;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownOptions;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownSnapshot;
 import su.nightexpress.excellentcrates.api.common.cooldown.CooldownType;

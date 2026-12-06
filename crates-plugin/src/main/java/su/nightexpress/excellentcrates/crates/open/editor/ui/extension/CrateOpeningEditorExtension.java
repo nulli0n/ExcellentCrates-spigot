@@ -5,10 +5,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.crates.open.editor.ui.CrateOpeningEditorUIController;
 import su.nightexpress.excellentcrates.crates.open.lang.CrateOpeningLang;
 import su.nightexpress.nightcore.ui.inventory.action.ActionContext;
@@ -33,25 +31,23 @@ public class CrateOpeningEditorExtension implements CrateEditorExtension {
     }
 
     @Override
-    public MenuItem createButton(Crate crate, CrateEditorHook hook, BackwardNavigator backToCrateSettings,
-                                 int slot) {
+    public MenuItem createButton(CrateEditorContext ctx, int slot) {
         return MenuItem.button()
             .defaultState(ItemState.builder()
                 .icon(NightItem.fromType(Material.FIREWORK_ROCKET)
                     .hideAllComponents()
                     .localized(CrateOpeningLang.EDITOR_UI_EXTENSION_BUTTON)
                 )
-                .action(context -> this.click(context, crate.id(), hook, backToCrateSettings))
+                .action(context -> this.click(context, ctx))
                 .build()
             )
             .slots(slot)
             .build();
     }
 
-    private void click(ActionContext context, Identifier crateId, CrateEditorHook hook,
-                       BackwardNavigator backwardNavigator) {
+    private void click(ActionContext context, CrateEditorContext ctx) {
         Player player = context.getPlayer();
 
-        this.controller.onExtensionClick(player, crateId, hook, backwardNavigator);
+        this.controller.onExtensionClick(player, ctx.crate().id(), ctx.hook(), ctx.navigator());
     }
 }

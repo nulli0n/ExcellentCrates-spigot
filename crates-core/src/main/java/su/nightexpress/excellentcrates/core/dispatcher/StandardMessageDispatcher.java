@@ -5,9 +5,9 @@ import java.util.Collection;
 import org.bukkit.command.CommandSender;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
-import su.nightexpress.engine.dispatcher.Prefixed;
 import su.nightexpress.engine.placeholder.PlaceholderApplier;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
+import su.nightexpress.engine1.dispatcher.Prefixed;
 import su.nightexpress.nightcore.locale.entry.MessageLocale;
 import su.nightexpress.nightcore.locale.message.LangMessage;
 import su.nightexpress.nightcore.util.placeholder.PlaceholderContext;

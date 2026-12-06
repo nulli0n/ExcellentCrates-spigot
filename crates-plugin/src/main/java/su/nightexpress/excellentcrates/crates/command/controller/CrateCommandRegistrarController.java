@@ -3,8 +3,8 @@ package su.nightexpress.excellentcrates.crates.command.controller;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine.component.PluginComponent;
-import su.nightexpress.engine.registry.TinyRegistry;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.registry.TinyRegistry;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.command.CrateCommand;
 import su.nightexpress.excellentcrates.core.crate.permission.CratePerms;

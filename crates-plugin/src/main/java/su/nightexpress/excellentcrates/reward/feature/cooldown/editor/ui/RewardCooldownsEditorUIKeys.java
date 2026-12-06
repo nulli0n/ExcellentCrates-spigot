@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.dialog.context.RewardCooldownsSettingsDialogContext;
 import su.nightexpress.excellentcrates.reward.feature.cooldown.editor.ui.menu.context.RewardCooldownsMenuContext;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;

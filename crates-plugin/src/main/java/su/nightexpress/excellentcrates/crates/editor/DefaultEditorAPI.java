@@ -2,8 +2,8 @@ package su.nightexpress.excellentcrates.crates.editor;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorAPI;
 
 @NullMarked

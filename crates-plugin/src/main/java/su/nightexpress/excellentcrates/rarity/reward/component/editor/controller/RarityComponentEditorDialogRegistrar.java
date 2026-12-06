@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.rarity.reward.component.editor.controlle
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.rarity.reward.component.editor.ui.RarityComponentEditorUIKeys;
 import su.nightexpress.excellentcrates.api.rarity.registry.RarityRegistry;
 import su.nightexpress.excellentcrates.rarity.reward.component.editor.ui.RarityComponentEditorUIController;

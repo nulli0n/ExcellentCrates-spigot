@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.api.cost;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ProcessCallback;
+import su.nightexpress.engine1.action.ProcessCallback;
 import su.nightexpress.excellentcrates.api.cost.type.CostTypeOption;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 

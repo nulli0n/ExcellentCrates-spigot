@@ -7,7 +7,7 @@ import org.bukkit.Material;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.cost.type.CostDisplayInfo;
 import su.nightexpress.excellentcrates.api.cost.type.CostDisplayProvider;
 import su.nightexpress.excellentcrates.api.crate.Crate;

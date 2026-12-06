@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.crates.block.command;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.command.CrateCommand;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
@@ -47,6 +47,6 @@ public class AssignCommand implements CrateCommand {
         Crate crate = arguments.get(ARG_CRATE, Crate.class);
 
         ActionResult result = this.itemService.assignCrateToBlockInHand(player, crate);
-        return this.dispatcher.handleFeedbackBase(player, crate, result);
+        return this.dispatcher.handleFeedback(player, crate, result);
     }
 }

@@ -6,11 +6,12 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine.service.PluginAPI;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.nightcore.bridge.registry.NRegistry;
 
 @NullMarked
-public interface CrateRegistry extends NRegistry<Identifier, Crate>, CrateResolver {
+public interface CrateRegistry extends NRegistry<Identifier, Crate>, CrateResolver, PluginAPI {
 
     @Override
     default @Nullable Crate resolveCrate(Identifier crateId) {

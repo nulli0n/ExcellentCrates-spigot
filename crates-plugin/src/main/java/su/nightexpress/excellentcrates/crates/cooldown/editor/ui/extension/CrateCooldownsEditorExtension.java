@@ -5,10 +5,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.crates.cooldown.editor.ui.CrateCooldownsEditorUIController;
 import su.nightexpress.excellentcrates.crates.cooldown.lang.CrateCooldownsLang;
 import su.nightexpress.nightcore.ui.inventory.action.ActionContext;
@@ -33,24 +31,23 @@ public class CrateCooldownsEditorExtension implements CrateEditorExtension {
     }
 
     @Override
-    public MenuItem createButton(Crate crate, CrateEditorHook hook, BackwardNavigator backwardNavigator, int slot) {
+    public MenuItem createButton(CrateEditorContext editorContext, int slot) {
         return MenuItem.custom()
             .defaultState(ItemState.builder()
                 .icon(NightItem.fromType(Material.CLOCK)
                     .hideAllComponents()
                     .localized(CrateCooldownsLang.UI_EXTENSION_BUTTON)
                 )
-                .action(ctx -> this.click(ctx, crate.id(), hook, backwardNavigator))
+                .action(ctx -> this.click(ctx, editorContext))
                 .build()
             )
             .slots(slot)
             .build();
     }
 
-    private void click(ActionContext context, Identifier crateId, CrateEditorHook hook,
-                       BackwardNavigator backwardNavigator) {
+    private void click(ActionContext context, CrateEditorContext ctx) {
         Player player = context.getPlayer();
 
-        this.controller.onExtensionClick(player, crateId, hook, backwardNavigator);
+        this.controller.onExtensionClick(player, ctx.crate().id(), ctx.hook(), ctx.navigator());
     }
 }

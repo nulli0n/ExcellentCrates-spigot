@@ -3,8 +3,8 @@ package su.nightexpress.excellentcrates.effect.crate.editor.ui;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.effect.crate.editor.ui.dialog.context.EffectComponentSelectionDialogContext;
 import su.nightexpress.excellentcrates.effect.crate.editor.ui.menu.context.EffectComponentEditorMainMenuContext;
 

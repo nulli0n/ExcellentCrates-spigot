@@ -2,8 +2,8 @@ package su.nightexpress.excellentcrates.reward.grant;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.registry.SimpleRegistry;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.SimpleRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
 import su.nightexpress.excellentcrates.api.reward.dispatcher.RewardMessageDispatcher;
 import su.nightexpress.excellentcrates.api.reward.grant.RegisteredGrantProcessor;

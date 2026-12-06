@@ -5,11 +5,9 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
 import su.nightexpress.excellentcrates.api.preview.crate.PreviewComponent;
 import su.nightexpress.excellentcrates.core.SharedPlaceholders;
 import su.nightexpress.excellentcrates.preview.crate.editor.lang.PreviewComponentLang;
@@ -36,8 +34,8 @@ public class PreviewComponentEditorExtension implements CrateEditorExtension {
     }
 
     @Override
-    public MenuItem createButton(Crate crate, CrateEditorHook hook, BackwardNavigator navigator, int slot) {
-        PreviewComponent component = crate.getComponentOrNull(CrateComponentKeys.PREVIEW);
+    public MenuItem createButton(CrateEditorContext editorContext, int slot) {
+        PreviewComponent component = editorContext.crate().getComponentOrNull(CrateComponentKeys.PREVIEW);
         boolean enabled = component != null && component.isEnabled();
 
         return MenuItem.custom()
@@ -49,14 +47,14 @@ public class PreviewComponentEditorExtension implements CrateEditorExtension {
                         .with(SharedPlaceholders.STATE, () -> CoreLang.STATE_ENABLED_DISALBED.get(enabled))
                     )
                 )
-                .action(ctx -> this.click(ctx.getPlayer(), crate, hook, navigator))
+                .action(ctx -> this.click(ctx.getPlayer(), editorContext))
                 .build()
             )
             .slots(slot)
             .build();
     }
 
-    private void click(Player player, Crate crate, CrateEditorHook hook, BackwardNavigator navigator) {
-        this.uiController.onExtensionClick(player, crate, hook, navigator);
+    private void click(Player player, CrateEditorContext ctx) {
+        this.uiController.onExtensionClick(player, ctx.crate(), ctx.hook(), ctx.navigator());
     }
 }

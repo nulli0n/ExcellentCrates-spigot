@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.keys.common.base.editor;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.key.editor.KeyEditorHook;
 
 @NullMarked

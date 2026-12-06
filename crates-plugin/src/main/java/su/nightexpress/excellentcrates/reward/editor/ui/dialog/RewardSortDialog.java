@@ -51,7 +51,7 @@ public class RewardSortDialog extends Dialog<RewardSortDialogContext> {
 
         this.sorters.values().forEach(sorter -> {
             String key = sorter.idString();
-            String name = sorter.getName().resolve();
+            String name = sorter.getName().get();
 
             NightNbtHolder nbt = NightNbtHolder.builder().put(KEY_SORTER, key).build();
             WrappedDialogAction action = DialogActions.customClick(ACTION_SORT_BUTTON, nbt);

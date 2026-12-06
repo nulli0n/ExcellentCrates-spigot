@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.reward.crate.component.editor.ui.control
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.ui.RewardComponentEditorUIController;
 import su.nightexpress.excellentcrates.reward.crate.component.editor.ui.RewardComponentEditorUIKeys;

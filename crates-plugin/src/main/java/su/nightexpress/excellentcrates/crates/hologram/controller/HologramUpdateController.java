@@ -2,14 +2,14 @@ package su.nightexpress.excellentcrates.crates.hologram.controller;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine.component.BaseTaskController;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.crates.hologram.HologramDisplayService;
 import su.nightexpress.excellentcrates.crates.hologram.settings.HologramSettings;
 
 @NullMarked
-public class HologramUpdateController extends BaseController {
+public class HologramUpdateController extends BaseTaskController {
 
     private final HologramDisplayService             displayService;
     private final ReadOnlySettings<HologramSettings> settings;
@@ -40,7 +40,8 @@ public class HologramUpdateController extends BaseController {
     }
 
     private void startHologramUpdateTask() {
-        this.addTickTask(this::updateHolograms, this.settings.get().updateInterval());
+        long interval = this.settings.get().updateInterval() * 20L;
+        this.scheduler.runTaskTimer(this::updateHolograms, 0L, interval);
     }
 
     private void updateHolograms() {

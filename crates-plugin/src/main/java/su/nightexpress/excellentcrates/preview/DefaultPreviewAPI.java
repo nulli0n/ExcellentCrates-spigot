@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.preview;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.preview.Preview;
 import su.nightexpress.excellentcrates.api.preview.PreviewAPI;
 import su.nightexpress.excellentcrates.api.preview.PreviewContext;

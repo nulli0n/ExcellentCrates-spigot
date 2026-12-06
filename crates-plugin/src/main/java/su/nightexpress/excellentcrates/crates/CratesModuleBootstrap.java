@@ -2,19 +2,21 @@ package su.nightexpress.excellentcrates.crates;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.DatabaseClient;
+import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
+import su.nightexpress.engine1.backend.BuiltBackend;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
+import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelinePhase;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStageOrder;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 import su.nightexpress.excellentcrates.core.crate.permission.CratePerms;
 import su.nightexpress.excellentcrates.crates.batch.BatchBootstrapContext;
 import su.nightexpress.excellentcrates.crates.block.BlockCoreBootstrapContext;
@@ -24,10 +26,9 @@ import su.nightexpress.excellentcrates.crates.config.CratesConfigBootstrapContex
 import su.nightexpress.excellentcrates.crates.cooldown.CrateCooldownBootstrapContext;
 import su.nightexpress.excellentcrates.crates.data.CrateDataContext;
 import su.nightexpress.excellentcrates.crates.display.editor.DisplayEditorContext;
-import su.nightexpress.excellentcrates.crates.editor.CrateEditorContext;
+import su.nightexpress.excellentcrates.crates.editor.CrateEditorBootstapContext;
 import su.nightexpress.excellentcrates.crates.history.CrateHistoryBootstrapContext;
 import su.nightexpress.excellentcrates.crates.hologram.HologramBootstrapContext;
-import su.nightexpress.excellentcrates.crates.hologram.editor.HologramEditorContext;
 import su.nightexpress.excellentcrates.crates.interact.InteractionBootstrapContext;
 import su.nightexpress.excellentcrates.crates.item.CrateItemBootstrapContext;
 import su.nightexpress.excellentcrates.crates.lang.CratesLang;
@@ -35,18 +36,29 @@ import su.nightexpress.excellentcrates.crates.open.CrateOpenActionsBootstrapCont
 import su.nightexpress.excellentcrates.crates.pipeline.CratePipelineBootstrapContext;
 import su.nightexpress.excellentcrates.crates.placeholder.CratePlaceholderAPIResolver;
 import su.nightexpress.excellentcrates.crates.quota.CrateQuotaBootstrapContext;
+import su.nightexpress.excellentcrates.plugin.bootstrap.CrateBackends;
+import su.nightexpress.excellentcrates.plugin.bootstrap.CrateCodecs;
 
 @NullMarked
-public final class CratesModuleBootstrap extends CrateModuleBootstrap {
+public final class CratesModuleBootstrap extends BaseModuleBootstrap {
 
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        CrateMessageDispatcher dispatcher = dependencies.dispatcher();
-        DatabaseClient databaseClient = dependencies.databaseClient();
+    private final CrateCodecs   codecs;
+    private final CrateBackends backends;
 
-        CrateRegistry crates = dependencies.crateRegistry();
-        CratePlaceholders cratePlaceholders = dependencies.cratePlaceholders();
+    public CratesModuleBootstrap(CrateCodecs codecs, CrateBackends backends) {
+        super();
+        this.codecs = codecs;
+        this.backends = backends;
+    }
+
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        CrateMessageDispatcher dispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
+        DatabaseClient databaseClient = services.require(CoreServices.DATABASE);
+
+        CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
+        CratePlaceholders cratePlaceholders = services.require(CoreServices.CRATE_PLACEHOLDERS);
 
         plugin.injectLang(CratesLang.class);
         plugin.registerPermissions(CratePerms.ROOT);
@@ -67,7 +79,7 @@ public final class CratesModuleBootstrap extends CrateModuleBootstrap {
             plugin, coreUI, dispatcher, crates, interactionContext.interactionService
         );
 
-        CrateEditorContext editorContext = new CrateEditorContext(
+        CrateEditorBootstapContext editorContext = new CrateEditorBootstapContext(
             plugin, coreUI, dispatcher, crates,
             itemContext.itemFactory, dataContext.dataService, cratePlaceholders
         );
@@ -213,27 +225,30 @@ public final class CratesModuleBootstrap extends CrateModuleBootstrap {
             // -----------------------------------------
 
             if (configContext.modules.hologramsEnabled()) {
-                HologramBootstrapContext hologramSystemContext = new HologramBootstrapContext(
-                    plugin, crates, cratePlaceholders, blockCoreContext.positions
+                Identifier hologramId = new Identifier("packetevents"); // TODO
+                BuiltBackend<HologramProvider<?>> hologramBackend = this.backends.hologram().buildAndDecorate(
+                    hologramId, services, bridge
                 );
-                HologramEditorContext hologramEditorContext = new HologramEditorContext(
-                    plugin, coreUI, dispatcher, crates,
-                    hologramSystemContext.displayService, cratePlaceholders
+                hologramBackend.getComponent().ifPresent(this::registerComponent);
+
+                HologramBootstrapContext hologramContext = new HologramBootstrapContext(
+                    plugin, coreUI, this.codecs, dispatcher, dataContext.api, crates, cratePlaceholders,
+                    blockCoreContext.positions,
+                    hologramBackend.handler()
                 );
 
-                apiBuilder.holograms(hologramSystemContext.api);
+                apiBuilder.holograms(hologramContext.api);
 
-                dataContext.extensions.register(hologramSystemContext.getDataExtension());
-                editorContext.extensions.register(hologramEditorContext.getEditorExtension());
-                pipelineContext.executors.register(hologramSystemContext.getPipelineExecutor());
+                dataContext.extensions.register(hologramContext.getDataExtension());
+                editorContext.extensions.register(hologramContext.getEditorExtension());
+                pipelineContext.executors.register(hologramContext.getPipelineExecutor());
                 pipelineContext.api.registerStage(
                     PipelinePhase.PRE_PROCESS,
                     PipelineStageOrder.PRE_PROCESS_HOLOGRAMS,
-                    hologramSystemContext.getPipelineStage()
+                    hologramContext.getPipelineStage()
                 );
 
-                this.registerComponent(hologramSystemContext);
-                this.registerComponent(hologramEditorContext);
+                this.registerComponent(hologramContext);
             }
         }
 
@@ -264,7 +279,7 @@ public final class CratesModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new CratesModule();
     }
 }

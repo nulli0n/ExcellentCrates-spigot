@@ -16,15 +16,15 @@ import dev.lone.itemsadder.api.Events.CustomBlockPlaceEvent;
 import dev.lone.itemsadder.api.Events.FurnitureBreakEvent;
 import dev.lone.itemsadder.api.Events.FurnitureInteractEvent;
 import dev.lone.itemsadder.api.Events.FurniturePlacedEvent;
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.block.BlockAPI;
 import su.nightexpress.excellentcrates.api.crate.block.handler.HandlerResult;
 import su.nightexpress.excellentcrates.api.crate.block.interact.BlockInteractionType;
 
 @NullMarked
-public class ItemsAdderBlockController extends BaseController {
+public class ItemsAdderBlockController extends BaseEventController {
 
     private final BlockAPI blocksAPI;
 

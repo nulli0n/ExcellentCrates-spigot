@@ -4,7 +4,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.animation.component.editor.ui.AnimationComponentEditorUIController;
 import su.nightexpress.excellentcrates.animation.component.editor.ui.AnimationComponentEditorUIService;
 import su.nightexpress.excellentcrates.animation.component.editor.ui.controller.AnimationComponentEditorDialogRegistrar;

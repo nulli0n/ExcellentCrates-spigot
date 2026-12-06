@@ -7,11 +7,11 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.action.ProcessCallback;
 import su.nightexpress.engine.id.IdentifiableRegistry;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.action.ProcessCallback;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.cost.CostSelectionHandler;
 import su.nightexpress.excellentcrates.api.cost.type.CostOption;
 import su.nightexpress.excellentcrates.api.cost.type.CostType;

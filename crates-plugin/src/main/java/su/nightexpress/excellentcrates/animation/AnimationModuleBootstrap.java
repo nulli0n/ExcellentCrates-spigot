@@ -2,9 +2,10 @@ package su.nightexpress.excellentcrates.animation;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.animation.api.StandardAnimationAPI;
 import su.nightexpress.excellentcrates.animation.component.AnimationComponentBootstrapContext;
 import su.nightexpress.excellentcrates.animation.component.editor.AnimationComponentEditorBootstrapContext;
@@ -15,9 +16,9 @@ import su.nightexpress.excellentcrates.animation.pipeline.AnimationProfilePipeli
 import su.nightexpress.excellentcrates.animation.session.AnimationSessionController;
 import su.nightexpress.excellentcrates.animation.session.AnimationSessionManager;
 import su.nightexpress.excellentcrates.animation.session.AnimationSessionService;
+import su.nightexpress.excellentcrates.animation.session.AnimationSessionTickController;
 import su.nightexpress.excellentcrates.animation.session.api.StandardAnimationSessionAPI;
 import su.nightexpress.excellentcrates.animation.style.AnimationTypeBootstrapContext;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.animation.AnimationAPI;
@@ -27,18 +28,17 @@ import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatch
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelinePhase;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStageOrder;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
-import su.nightexpress.excellentcrates.core.bootstrap.CrateModuleBootstrap;
 
 @NullMarked
-public class AnimationModuleBootstrap extends CrateModuleBootstrap {
+public class AnimationModuleBootstrap extends BaseModuleBootstrap {
 
     @Override
-    public void onRegister(ServiceRegistry services, CoreDependencies dependencies) {
-        CratesPlugin plugin = dependencies.plugin();
-        CoreUIService coreUI = dependencies.uiService();
-        CrateMessageDispatcher dispatcher = dependencies.dispatcher();
+    public void onRegister(ServiceRegistry services) {
+        CratesPlugin plugin = services.require(CoreServices.PLUGIN);
+        CoreUIService coreUI = services.require(CoreServices.UI);
+        CrateMessageDispatcher dispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
 
-        CrateRegistry crates = dependencies.crateRegistry();
+        CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
         AnimationRegistry animations = new DefaultAnimationRegistry();
 
         plugin.injectLang(AnimationsLang.class);
@@ -75,8 +75,10 @@ public class AnimationModuleBootstrap extends CrateModuleBootstrap {
         AnimationSessionManager sessionManager = new AnimationSessionManager();
         AnimationSessionService sessionService = new AnimationSessionService(sessionManager);
         AnimationSessionController sessionController = new AnimationSessionController(plugin, sessionManager);
+        AnimationSessionTickController tickController = new AnimationSessionTickController(plugin, sessionManager);
         AnimationSessionAPI sessionAPI = new StandardAnimationSessionAPI(sessionService);
         this.registerComponent(sessionController);
+        this.registerComponent(tickController);
 
         // -------------------------------
         // Animation Play Service Registration
@@ -107,7 +109,7 @@ public class AnimationModuleBootstrap extends CrateModuleBootstrap {
     }
 
     @Override
-    protected ComponentBundle buildComponent(ServiceRegistry services, CoreDependencies dependencies) {
+    protected ComponentBundle buildComponent(ServiceRegistry services) {
         return new AnimationModule();
     }
 }

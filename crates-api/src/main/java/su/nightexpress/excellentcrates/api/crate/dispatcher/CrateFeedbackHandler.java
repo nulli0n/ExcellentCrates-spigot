@@ -5,8 +5,8 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.action.FeedbackHandler;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.action.FeedbackHandler;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 
 @NullMarked

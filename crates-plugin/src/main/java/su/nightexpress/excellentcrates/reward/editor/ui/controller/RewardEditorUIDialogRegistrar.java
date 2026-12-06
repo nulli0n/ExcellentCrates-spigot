@@ -4,7 +4,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.StartupComponent;
 import su.nightexpress.engine.id.IdentifiableRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardSorter;
 import su.nightexpress.excellentcrates.reward.editor.ui.RewardEditorUIController;
 import su.nightexpress.excellentcrates.reward.editor.ui.RewardEditorUIKeys;

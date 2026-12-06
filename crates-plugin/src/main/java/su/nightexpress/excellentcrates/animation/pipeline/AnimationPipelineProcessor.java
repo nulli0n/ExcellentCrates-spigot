@@ -65,6 +65,6 @@ public class AnimationPipelineProcessor implements PipelineProcessor {
     public void process(Player player, PipelineContext context, Runnable onComplete) {
         Crate crate = context.getCrate();
 
-        this.dispatcher.handleFeedbackBase(player, crate, this.playService.playAnimation(player, context, onComplete));
+        this.dispatcher.handleFeedback(player, crate, this.playService.playAnimation(player, context, onComplete));
     }
 }

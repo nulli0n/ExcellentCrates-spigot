@@ -2,8 +2,8 @@ package su.nightexpress.excellentcrates.crates.block.component.editor;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
 import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.crate.block.crate.BlockComponent;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePositionRegistry;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;

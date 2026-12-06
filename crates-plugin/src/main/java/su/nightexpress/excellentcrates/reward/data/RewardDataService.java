@@ -8,8 +8,8 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import su.nightexpress.engine.data.DirtyTracker;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.data.DirtyTracker;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.reward.Reward;
 import su.nightexpress.excellentcrates.api.reward.data.RewardBuilder;
 import su.nightexpress.excellentcrates.api.reward.data.extension.RewardDataExtension;

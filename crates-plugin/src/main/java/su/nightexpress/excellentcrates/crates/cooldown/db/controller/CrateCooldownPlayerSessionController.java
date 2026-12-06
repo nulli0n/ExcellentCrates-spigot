@@ -12,13 +12,13 @@ import org.jspecify.annotations.NullMarked;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import su.nightexpress.engine.component.BaseController;
-import su.nightexpress.engine.data.cache.CacheStrategy;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.engine1.data.cache.CacheStrategy;
 import su.nightexpress.excellentcrates.crates.cooldown.db.CrateCooldownCachedDataService;
 import su.nightexpress.nightcore.NightCorePlugin;
 
 @NullMarked
-public class CrateCooldownPlayerSessionController extends BaseController {
+public class CrateCooldownPlayerSessionController extends BaseEventController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CrateCooldownPlayerSessionController.class);
 

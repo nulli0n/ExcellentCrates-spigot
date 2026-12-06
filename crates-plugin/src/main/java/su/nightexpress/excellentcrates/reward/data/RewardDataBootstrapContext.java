@@ -6,9 +6,9 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.registry.SimpleRegistry;
-import su.nightexpress.engine.registry.TinyRegistry;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.registry.SimpleRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.reward.data.RewardDataAPI;
 import su.nightexpress.excellentcrates.api.reward.data.extension.RewardDataExtension;

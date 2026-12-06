@@ -2,8 +2,8 @@ package su.nightexpress.excellentcrates.reward.feature.commands.editor.ui.menu.c
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.BackwardNavigator;
-import su.nightexpress.engine.ui.menu.BackwardSupport;
+import su.nightexpress.engine1.ui.menu.BackwardNavigator;
+import su.nightexpress.engine1.ui.menu.BackwardSupport;
 import su.nightexpress.excellentcrates.api.reward.editor.RewardEditorHook;
 import su.nightexpress.excellentcrates.api.reward.registry.RewardId;
 

@@ -85,6 +85,14 @@ public class HologramsLang implements LangContainer {
         .appendClick("Click to edit")
         .build();
 
+    public static final IconLocale UI_INVENTORY_OPTIONS_BUTTON_SETTINGS = LangEntry
+        .iconBuilder("crates.holograms.editor.ui.inventory.options.button.settings")
+        .name("Settings")
+        .appendInfo("Adjust hologram settings provided", "by the hologram extension.")
+        .br()
+        .appendClick("Click to open")
+        .build();
+
     public static final TextLocale UI_DIALOG_HOLOGRAM_TEXT_TITLE = LangEntry
         .builder("crates.holograms.editor.ui.dialog.hologram_text.title")
         .text("Edit Hologram Text");

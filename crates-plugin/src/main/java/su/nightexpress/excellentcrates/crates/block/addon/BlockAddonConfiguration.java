@@ -7,7 +7,7 @@ import org.slf4j.LoggerFactory;
 import su.nightexpress.engine.component.NamedComponentBundle;
 import su.nightexpress.engine.component.PluginComponent;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.engine.settings.ReadOnlySettings;
+import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.block.BlockAPI;
 import su.nightexpress.excellentcrates.crates.block.settings.BlockSettings;

@@ -3,8 +3,8 @@ package su.nightexpress.excellentcrates.keys.display.editor.ui;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.keys.display.editor.ui.context.KeyDisplayLoreDialogContext;
 import su.nightexpress.excellentcrates.keys.display.editor.ui.context.KeyDisplayNameDialogContext;
 import su.nightexpress.excellentcrates.keys.display.editor.ui.menu.context.KeyDisplayMainMenuContext;

@@ -2,8 +2,8 @@ package su.nightexpress.excellentcrates.reward.quota;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.registry.SimpleRegistry;
-import su.nightexpress.engine.registry.TinyRegistry;
+import su.nightexpress.engine1.registry.SimpleRegistry;
+import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.excellentcrates.api.reward.quota.RegisteredQuotaProcessor;
 import su.nightexpress.excellentcrates.api.reward.quota.RewardQuotaAPI;
 import su.nightexpress.excellentcrates.reward.quota.pipeline.RewardQuotaApplyExecutor;

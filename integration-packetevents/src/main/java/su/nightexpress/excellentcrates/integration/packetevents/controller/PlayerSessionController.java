@@ -6,16 +6,16 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
-import su.nightexpress.excellentcrates.integration.packetevents.PacketEventsHologramProvider;
+import su.nightexpress.engine.component.BaseEventController;
+import su.nightexpress.excellentcrates.integration.packetevents.PacketHologramHandler;
 import su.nightexpress.nightcore.NightCorePlugin;
 
 @NullMarked
-public class PlayerSessionController extends BaseController {
+public class PlayerSessionController extends BaseEventController {
 
-    private final PacketEventsHologramProvider provider;
+    private final PacketHologramHandler provider;
 
-    public PlayerSessionController(NightCorePlugin plugin, PacketEventsHologramProvider provider) {
+    public PlayerSessionController(NightCorePlugin plugin, PacketHologramHandler provider) {
         super(plugin);
         this.provider = provider;
     }

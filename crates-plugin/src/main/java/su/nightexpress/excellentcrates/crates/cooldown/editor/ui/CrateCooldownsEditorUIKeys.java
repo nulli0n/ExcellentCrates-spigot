@@ -2,7 +2,7 @@ package su.nightexpress.excellentcrates.crates.cooldown.editor.ui;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.ui.menu.MenuKey;
+import su.nightexpress.engine1.ui.menu.MenuKey;
 import su.nightexpress.excellentcrates.crates.cooldown.editor.ui.dialog.context.CrateCooldownsSettingsDialogContext;
 import su.nightexpress.excellentcrates.crates.cooldown.editor.ui.menu.context.CrateCooldownsMenuContext;
 import su.nightexpress.nightcore.ui.dialog.wrap.DialogKey;

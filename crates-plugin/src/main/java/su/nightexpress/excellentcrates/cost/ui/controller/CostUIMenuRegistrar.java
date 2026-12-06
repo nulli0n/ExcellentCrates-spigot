@@ -6,7 +6,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.PluginComponent;
 import su.nightexpress.engine.id.IdentifiableRegistry;
-import su.nightexpress.engine.ui.CoreUIService;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.cost.type.CostType;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateResolver;

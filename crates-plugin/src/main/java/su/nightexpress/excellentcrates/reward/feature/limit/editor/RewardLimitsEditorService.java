@@ -4,7 +4,7 @@ import java.util.function.BiFunction;
 
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.action.ActionResult;
+import su.nightexpress.engine1.action.ActionResult;
 import su.nightexpress.excellentcrates.api.common.limit.LimitOptions;
 import su.nightexpress.excellentcrates.api.common.limit.LimitSnapshot;
 import su.nightexpress.excellentcrates.api.common.limit.LimitType;

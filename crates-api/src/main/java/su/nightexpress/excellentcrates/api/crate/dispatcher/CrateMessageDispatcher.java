@@ -5,20 +5,21 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.action.ActionResult;
-import su.nightexpress.engine.dispatcher.MessageDispatcher;
 import su.nightexpress.engine.placeholder.PlaceholderApplier;
+import su.nightexpress.engine.service.PluginAPI;
+import su.nightexpress.engine1.action.ActionResult;
+import su.nightexpress.engine1.dispatcher.MessageDispatcher;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.nightcore.locale.entry.MessageLocale;
 
 @NullMarked
-public interface CrateMessageDispatcher extends MessageDispatcher {
+public interface CrateMessageDispatcher extends MessageDispatcher, PluginAPI {
 
     default boolean handleFeedback(Player player, ActionResult result) {
         return result.handleFeedback((locale, ctx) -> this.send(player, locale, ctx));
     }
 
-    default boolean handleFeedbackBase(Player player, Crate crate, ActionResult result) {
+    default boolean handleFeedback(Player player, Crate crate, ActionResult result) {
         return result.handleFeedback((locale, ctx) -> this.sendBase(player, crate, locale, ctx));
     }
 

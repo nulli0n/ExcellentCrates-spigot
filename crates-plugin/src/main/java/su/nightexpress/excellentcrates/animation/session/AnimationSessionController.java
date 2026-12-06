@@ -9,12 +9,11 @@ import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.component.BaseController;
+import su.nightexpress.engine.component.BaseEventController;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
-import su.nightexpress.excellentcrates.api.animation.AnimationInstance;
 
 @NullMarked
-public class AnimationSessionController extends BaseController {
+public class AnimationSessionController extends BaseEventController {
 
     private final AnimationSessionManager sessionManager;
 
@@ -30,34 +29,12 @@ public class AnimationSessionController extends BaseController {
 
     @Override
     protected void onControllerShutdown() {
-        this.stopAllSessions();
+
     }
 
     @Override
     protected void onControllerStart() {
-        this.runInstanceTickTask();
-    }
 
-    private void runInstanceTickTask() {
-        this.addTickTask(this::tickSessions, 1);
-    }
-
-    private void tickSessions() {
-        this.sessionManager.purgeStoppedSessions();
-
-        for (AnimationInstance session : this.sessionManager.getSessions()) {
-            if (!session.tick()) {
-                session.stop();
-            }
-        }
-    }
-
-    private void stopAllSessions() {
-        for (AnimationInstance session : this.sessionManager.getSessions()) {
-            session.stop();
-        }
-
-        this.sessionManager.purgeStoppedSessions();
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

@@ -8,12 +8,13 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.ModuleBootstrap;
 import su.nightexpress.excellentcrates.animation.AnimationModuleBootstrap;
-import su.nightexpress.excellentcrates.api.CoreDependencies;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.cost.CostModuleBootstrap;
 import su.nightexpress.excellentcrates.crates.CratesModuleBootstrap;
 import su.nightexpress.excellentcrates.effect.EffectsModuleBootstrap;
 import su.nightexpress.excellentcrates.keys.KeysModuleBootstrap;
+import su.nightexpress.excellentcrates.plugin.bootstrap.CrateBackends;
+import su.nightexpress.excellentcrates.plugin.bootstrap.CrateCodecs;
 import su.nightexpress.excellentcrates.preview.PreviewModuleBootstrap;
 import su.nightexpress.excellentcrates.rarity.RarityModuleBootstrap;
 import su.nightexpress.excellentcrates.reward.RewardsModuleBootstrap;
@@ -23,15 +24,15 @@ public class ModuleBootstrapContext {
 
     private static final String SETTINGS_FILE_NAME = "engine.modules.yml";
 
-    private final List<ModuleBootstrap<CoreDependencies>> bootstraps;
+    private final List<ModuleBootstrap> bootstraps;
 
-    public ModuleBootstrapContext(CratesPlugin plugin) {
+    public ModuleBootstrapContext(CratesPlugin plugin, CrateCodecs codecs, CrateBackends backends) {
         Path settingsPath = plugin.configPath().resolve(SETTINGS_FILE_NAME);
         ModuleSettings settings = ModuleSettings.loadFrom(settingsPath);
 
         this.bootstraps = new ArrayList<>();
 
-        this.bootstraps.add(new CratesModuleBootstrap());
+        this.bootstraps.add(new CratesModuleBootstrap(codecs, backends));
 
         if (settings.rarityEnabled()) {
             this.bootstraps.add(new RarityModuleBootstrap());
@@ -56,7 +57,7 @@ public class ModuleBootstrapContext {
         }
     }
 
-    public List<ModuleBootstrap<CoreDependencies>> getBootstraps() {
+    public List<ModuleBootstrap> getBootstraps() {
         return this.bootstraps;
     }
 }
