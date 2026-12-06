@@ -15,22 +15,17 @@ public class DefaultHologramsAPI implements HologramsAPI {
     }
 
     @Override
-    public void removeAll() {
-        this.displayService.removeAll();
+    public void createHologram(Crate crate) {
+        this.displayService.createHologram(crate);
     }
 
     @Override
-    public void removeAll(Crate crate) {
-        this.displayService.removeAll(crate);
+    public void destroyHologram(Crate crate) {
+        this.displayService.destroyHologram(crate);
     }
 
     @Override
-    public void updateHolograms() {
-        this.displayService.updateHolograms();
-    }
-
-    @Override
-    public void update(Crate crate) {
-        this.displayService.update(crate);
+    public void rebuildHologram(Crate crate) {
+        this.displayService.rebuildHologram(crate);
     }
 }

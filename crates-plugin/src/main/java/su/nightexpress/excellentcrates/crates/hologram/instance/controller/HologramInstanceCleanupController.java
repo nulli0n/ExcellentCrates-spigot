@@ -1,4 +1,4 @@
-package su.nightexpress.excellentcrates.integration.packetevents.controller;
+package su.nightexpress.excellentcrates.crates.hologram.instance.controller;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -7,17 +7,17 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.component.BaseEventController;
-import su.nightexpress.excellentcrates.integration.packetevents.PacketHologramHandler;
-import su.nightexpress.nightcore.NightCorePlugin;
+import su.nightexpress.excellentcrates.api.CratesPlugin;
+import su.nightexpress.excellentcrates.crates.hologram.instance.HologramInstanceManager;
 
 @NullMarked
-public class PlayerSessionController extends BaseEventController {
+public class HologramInstanceCleanupController extends BaseEventController {
 
-    private final PacketHologramHandler provider;
+    private final HologramInstanceManager instanceManager;
 
-    public PlayerSessionController(NightCorePlugin plugin, PacketHologramHandler provider) {
+    public HologramInstanceCleanupController(CratesPlugin plugin, HologramInstanceManager instanceManager) {
         super(plugin);
-        this.provider = provider;
+        this.instanceManager = instanceManager;
     }
 
     @Override
@@ -37,11 +37,11 @@ public class PlayerSessionController extends BaseEventController {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        this.provider.removeForViewer(event.getPlayer());
+        this.instanceManager.clearPlayerSubscriptions(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlayerWorldChange(PlayerChangedWorldEvent event) {
-        this.provider.removeForViewer(event.getPlayer());
+        this.instanceManager.clearPlayerSubscriptions(event.getPlayer());
     }
 }

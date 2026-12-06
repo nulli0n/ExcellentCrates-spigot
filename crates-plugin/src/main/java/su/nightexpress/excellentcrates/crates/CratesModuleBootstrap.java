@@ -232,7 +232,7 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
                 hologramBackend.getComponent().ifPresent(this::registerComponent);
 
                 HologramBootstrapContext hologramContext = new HologramBootstrapContext(
-                    plugin, coreUI, dispatcher, dataContext.api, crates, cratePlaceholders,
+                    plugin, coreUI, dispatcher, dataContext.api, cratePlaceholders,
                     blockCoreContext.positions,
                     hologramBackend.handler()
                 );

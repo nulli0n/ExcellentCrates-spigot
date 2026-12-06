@@ -1,14 +1,16 @@
 package su.nightexpress.excellentcrates.api.crate.hologram;
 
+import java.util.Collection;
+
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.hologram.render.HologramRenderContext;
 
 @NullMarked
-public interface HologramHandler<T extends HologramSettings> {
+public interface HologramRenderer<T extends HologramSettings> {
 
     HologramType<T> getType();
 
@@ -16,13 +18,11 @@ public interface HologramHandler<T extends HologramSettings> {
         return this.getType().getId();
     }
 
-    void removeAll();
+    int allocateEntityId(World world);
 
-    void render(HologramRenderContext<T> context);
+    void spawnNode(Player viewer, int entityId, HologramRenderContext<T> context);
 
-    void remove(Crate crate);
+    void updateNode(Player viewer, int entityId, HologramRenderContext<T> context);
 
-    void disableFor(Crate crate, Player player);
-
-    void enableFor(Crate crate, Player player);
+    void destroyNodes(Player viewer, Collection<Integer> entityIds);
 }

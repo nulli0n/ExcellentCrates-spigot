@@ -16,13 +16,16 @@ import su.nightexpress.excellentcrates.api.effect.EffectProfile;
 import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
 import su.nightexpress.excellentcrates.api.effect.crate.EffectComponent;
 import su.nightexpress.nightcore.util.LocationUtil;
+import su.nightexpress.nightcore.util.geodata.pos.ChunkPos;
 
 @NullMarked
 public class DefaultEffectInstance implements EffectInstance {
 
     private final Crate         crate;
     private final CratePosition position;
+    private final ChunkPos      chunkPos;
 
+    private @Nullable World    cachedWorld;
     private @Nullable Location cachedLocation;
 
     private int currentStep;
@@ -31,12 +34,24 @@ public class DefaultEffectInstance implements EffectInstance {
     public DefaultEffectInstance(Crate crate, CratePosition position) {
         this.crate = crate;
         this.position = position;
+        this.chunkPos = position.position().toChunkPos();
         this.currentStep = 0;
         this.pauseTicksLeft = 0;
     }
 
     @Override
     public void tick(EffectRegistry registry) {
+        World world = this.cachedWorld;
+        if (world == null) {
+            world = Bukkit.getWorld(this.position.worldKey().bukkit());
+            if (world == null) return;
+
+            this.cachedWorld = world;
+        }
+        if (!this.chunkPos.isLoaded(world)) {
+            return;
+        }
+
         EffectComponent component = this.crate.getComponentOrNull(CrateComponentKeys.EFFECT);
         if (component == null || !component.isEnabled()) return;
 
@@ -58,9 +73,6 @@ public class DefaultEffectInstance implements EffectInstance {
 
         Location location = this.cachedLocation;
         if (location == null) {
-            World world = Bukkit.getWorld(this.position.worldKey().bukkit());
-            if (world == null) return;
-
             location = LocationUtil.setCenter2D(this.position.position().toLocation(world));
             this.cachedLocation = location;
         }

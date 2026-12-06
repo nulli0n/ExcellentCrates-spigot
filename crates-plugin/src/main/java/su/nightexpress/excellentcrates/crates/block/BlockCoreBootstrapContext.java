@@ -20,7 +20,7 @@ import su.nightexpress.excellentcrates.core.settings.FastSettingsController;
 import su.nightexpress.excellentcrates.core.settings.SettingsProvider;
 import su.nightexpress.excellentcrates.crates.block.addon.BlockAddonConfiguration;
 import su.nightexpress.excellentcrates.crates.block.command.AssignCommand;
-import su.nightexpress.excellentcrates.crates.block.controller.CratePositionWorldController;
+import su.nightexpress.excellentcrates.crates.block.controller.BlockPositionWorldController;
 import su.nightexpress.excellentcrates.crates.block.handler.BlockInteractionHandler;
 import su.nightexpress.excellentcrates.crates.block.handler.BlockPlacementHandler;
 import su.nightexpress.excellentcrates.crates.block.item.BlockItemService;
@@ -59,7 +59,7 @@ public final class BlockCoreBootstrapContext extends NamedBootstrapContext {
                                      CrateDataService dataService,
                                      CrateInteractionService interactionService) {
         super(ID, NAME);
-
+        this.positions = new DefaultCratePositionRegistry();
         this.registry = new BlockRepository();
         this.commands = new ArrayList<>();
 
@@ -71,8 +71,6 @@ public final class BlockCoreBootstrapContext extends NamedBootstrapContext {
         SettingsProvider<BlockSettings> settings = new SettingsProvider<>(BlockSettings.defaults());
         this.addComponent(new FastSettingsController<>(settingsPath, BlockSettings::loadFrom, settings));
 
-        this.positions = new DefaultCratePositionRegistry(crateRegistry);
-
         BlockLinkService linkService = new BlockLinkService(dataService, positions);
         this.itemService = new BlockItemService(settings, cratePlaceholders, registry, crateRegistry, keyDomain);
 
@@ -81,7 +79,7 @@ public final class BlockCoreBootstrapContext extends NamedBootstrapContext {
             settings, registry, positions, interactionService, dispatcher
         );
 
-        this.addComponent(new CratePositionWorldController(plugin, crateRegistry, positions));
+        this.addComponent(new BlockPositionWorldController(plugin, crateRegistry, positions));
 
         this.commands.add(new AssignCommand(this.itemService, dispatcher));
 

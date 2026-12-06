@@ -1,17 +1,13 @@
 package su.nightexpress.excellentcrates.crates.block.position;
 
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.Predicate;
 
-import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.World;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -20,33 +16,31 @@ import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePosition;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePositionObserver;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePositionRegistry;
-import su.nightexpress.excellentcrates.api.crate.registry.CrateResolver;
-import su.nightexpress.nightcore.bridge.BukkitKeys;
 import su.nightexpress.nightcore.bridge.key.AdaptedKey;
 import su.nightexpress.nightcore.util.geodata.pos.ChunkPos;
-import su.nightexpress.nightcore.util.geodata.pos.ExactPos;
 
 @NullMarked
 public class DefaultCratePositionRegistry implements CratePositionRegistry {
 
-    private final CrateResolver crateResolver;
+    private final Map<CratePosition, Crate>           pos2CrateMap;
+    private final Map<Identifier, Set<CratePosition>> crate2PosMap;
 
-    private final Map<CratePosition, Identifier>      crateIdByPositionMap;
-    private final Map<Identifier, Set<CratePosition>> positionsByCrateIdMap;
+    private final Map<AdaptedKey, Map<ChunkPos, Set<CratePosition>>> world2Chunk2PosMap;
 
     private final List<CratePositionObserver> observers;
 
-    public DefaultCratePositionRegistry(CrateResolver crateResolver) {
-        this.crateResolver = crateResolver;
-        this.crateIdByPositionMap = new HashMap<>();
-        this.positionsByCrateIdMap = new HashMap<>();
+    public DefaultCratePositionRegistry() {
+        this.pos2CrateMap = new ConcurrentHashMap<>();
+        this.crate2PosMap = new ConcurrentHashMap<>();
+        this.world2Chunk2PosMap = new ConcurrentHashMap<>();
         this.observers = new CopyOnWriteArrayList<>();
     }
 
     @Override
     public void clear() {
-        this.crateIdByPositionMap.clear();
-        this.positionsByCrateIdMap.clear();
+        this.pos2CrateMap.clear();
+        this.crate2PosMap.clear();
+        this.world2Chunk2PosMap.clear();
     }
 
     @Override
@@ -60,100 +54,85 @@ public class DefaultCratePositionRegistry implements CratePositionRegistry {
     }
 
     @Override
-    public void registerPosition(Identifier crateId, CratePosition position) {
-        this.crateIdByPositionMap.put(position, crateId);
+    public void registerPosition(Crate crate, CratePosition position) {
+        this.pos2CrateMap.put(position, crate);
 
-        Set<CratePosition> existingPositions = this.positionsByCrateIdMap.computeIfAbsent(crateId,
-            k -> new HashSet<>());
-        existingPositions.add(position);
+        this.crate2PosMap
+            .computeIfAbsent(crate.id(), k -> ConcurrentHashMap.newKeySet())
+            .add(position);
 
-        this.observers.forEach(observer -> observer.onPositionAdded(crateId, position));
+        this.world2Chunk2PosMap
+            .computeIfAbsent(position.worldKey(), k -> new ConcurrentHashMap<>())
+            .computeIfAbsent(position.position().toChunkPos(), k -> ConcurrentHashMap.newKeySet())
+            .add(position);
+
+        this.observers.forEach(observer -> observer.onPositionAdded(crate, position));
     }
 
     @Override
     public void unregisterPositions(Crate crate) {
-        Identifier crateId = crate.id();
+        Set<CratePosition> positions = Set.copyOf(this.getCratePositions(crate.id()));
 
-        Map.copyOf(this.crateIdByPositionMap).forEach((pos, cachedId) -> {
-            if (cachedId.equals(crateId)) {
-                this.unregisterPosition(pos); // Trigger observers for this position removal
-            }
-        });
+        positions.forEach(this::unregisterPosition);
 
-        this.positionsByCrateIdMap.remove(crateId);
+        this.crate2PosMap.remove(crate.id());
     }
 
     @Override
     public void unregisterPosition(CratePosition position) {
-        Identifier crateId = this.crateIdByPositionMap.remove(position);
-        if (crateId == null) return;
+        Crate crate = this.pos2CrateMap.get(position);
+        if (crate == null) return;
 
-        Set<CratePosition> existingPositions = this.positionsByCrateIdMap.get(crateId);
-        if (existingPositions == null) return;
+        this.observers.forEach(observer -> observer.onPositionRemoved(crate, position));
 
-        existingPositions.remove(position);
+        this.world2Chunk2PosMap.computeIfPresent(position.worldKey(), (key, chunk2PosMap) -> {
+            chunk2PosMap.computeIfPresent(position.position().toChunkPos(), (cPos, positions) -> {
+                positions.remove(position);
+                return positions.isEmpty() ? null : positions;
+            });
+            return chunk2PosMap.isEmpty() ? null : chunk2PosMap;
+        });
 
-        if (existingPositions.isEmpty()) {
-            this.positionsByCrateIdMap.remove(crateId);
-        }
+        this.crate2PosMap.computeIfPresent(crate.id(), (key, positions) -> {
+            positions.remove(position);
+            return positions.isEmpty() ? null : positions;
+        });
 
-        this.observers.forEach(observer -> observer.onPositionRemoved(crateId, position));
-    }
-
-    @Override
-    public void unregisterPositions(World world) {
-        AdaptedKey worldKey = BukkitKeys.getKey(world);
-
-        this.unregisterPositions(pos -> pos.isWorld(worldKey));
-    }
-
-    @Override
-    public void unregisterPositions(Chunk chunk) {
-        ChunkPos chunkPos = ChunkPos.from(chunk);
-        AdaptedKey worldKey = BukkitKeys.getKey(chunk.getWorld());
-
-        this.unregisterPositions(pos -> pos.isWorld(worldKey) && pos.isChunk(chunkPos));
-    }
-
-    @Override
-    public void unregisterPositions(Predicate<CratePosition> filter) {
-        List<CratePosition> positionsToRemove = this.crateIdByPositionMap.keySet()
-            .stream()
-            .filter(filter)
-            .toList();
-
-        for (CratePosition cratePosition : positionsToRemove) {
-            this.unregisterPosition(cratePosition);
-        }
+        this.pos2CrateMap.remove(position);
     }
 
     @Override
     public @Nullable Crate getCrateAt(Location location) {
-        Identifier crateId = this.getCrateIdAt(location);
-        return crateId != null ? this.crateResolver.resolveCrate(crateId) : null;
+        return this.getCrateAt(CratePosition.of(location));
     }
 
     @Override
-    public @Nullable Identifier getCrateIdAt(Location location) {
-        AdaptedKey worldKey = BukkitKeys.getKey(location.getWorld());
-        ExactPos position = ExactPos.from(location);
-
-        return this.getCrateIdAt(worldKey, position);
-    }
-
-    @Override
-    public @Nullable Identifier getCrateIdAt(AdaptedKey worldKey, ExactPos position) {
-        DefaultCratePosition cratePosition = new DefaultCratePosition(worldKey, position);
-        return this.getCrateIdAt(cratePosition);
-    }
-
-    @Override
-    public @Nullable Identifier getCrateIdAt(CratePosition cratePosition) {
-        return this.crateIdByPositionMap.get(cratePosition);
+    public @Nullable Crate getCrateAt(CratePosition cratePosition) {
+        return this.pos2CrateMap.get(cratePosition);
     }
 
     @Override
     public Set<CratePosition> getCratePositions(Identifier crateId) {
-        return Collections.unmodifiableSet(this.positionsByCrateIdMap.getOrDefault(crateId, Set.of()));
+        return Collections.unmodifiableSet(this.crate2PosMap.getOrDefault(crateId, Set.of()));
+    }
+
+    @Override
+    public Map<AdaptedKey, Map<ChunkPos, Set<CratePosition>>> getWorld2Chunk2PosMap() {
+        return Collections.unmodifiableMap(this.world2Chunk2PosMap);
+    }
+
+    @Override
+    public Map<ChunkPos, Set<CratePosition>> getChunk2PosMap(AdaptedKey worldKey) {
+        Map<ChunkPos, Set<CratePosition>> map = this.world2Chunk2PosMap.get(worldKey);
+        return map != null ? Collections.unmodifiableMap(map) : Collections.emptyMap();
+    }
+
+    @Override
+    public Set<CratePosition> getChunkPositions(AdaptedKey worldKey, ChunkPos chunkPos) {
+        Map<ChunkPos, Set<CratePosition>> worldMap = this.world2Chunk2PosMap.get(worldKey);
+        if (worldMap == null) return Collections.emptySet();
+
+        Set<CratePosition> positions = worldMap.get(chunkPos);
+        return positions != null ? Collections.unmodifiableSet(positions) : Collections.emptySet();
     }
 }

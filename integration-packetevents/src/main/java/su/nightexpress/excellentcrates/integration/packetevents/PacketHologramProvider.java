@@ -3,7 +3,7 @@ package su.nightexpress.excellentcrates.integration.packetevents;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramBackendIds;
-import su.nightexpress.excellentcrates.api.crate.hologram.HologramHandler;
+import su.nightexpress.excellentcrates.api.crate.hologram.HologramRenderer;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramType;
 import su.nightexpress.excellentcrates.api.crate.hologram.editor.HologramEditor;
@@ -19,11 +19,11 @@ public class PacketHologramProvider implements HologramProvider<PacketHologramSe
         PacketHologramSettings.class
     );
 
-    private final PacketHologramHandler       handler;
+    private final PacketHologramRenderer      handler;
     private final PacketHologramEditor        editor;
     private final PacketHologramSettingsCodec codec;
 
-    public PacketHologramProvider(PacketHologramHandler handler, PacketHologramEditor editor,
+    public PacketHologramProvider(PacketHologramRenderer handler, PacketHologramEditor editor,
                                   PacketHologramSettingsCodec codec) {
         this.handler = handler;
         this.editor = editor;
@@ -36,7 +36,7 @@ public class PacketHologramProvider implements HologramProvider<PacketHologramSe
     }
 
     @Override
-    public HologramHandler<PacketHologramSettings> getHandler() {
+    public HologramRenderer<PacketHologramSettings> getRenderer() {
         return this.handler;
     }
 

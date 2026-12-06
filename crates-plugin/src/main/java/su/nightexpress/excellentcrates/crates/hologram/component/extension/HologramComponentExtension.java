@@ -64,11 +64,11 @@ public class HologramComponentExtension implements CrateDataExtension {
 
     @Override
     public void onLoad(Crate crate) {
-        this.displayService.update(crate);
+        this.displayService.createHologram(crate);
     }
 
     @Override
     public void onUnload(Crate crate) {
-        this.displayService.removeAll(crate);
+        this.displayService.destroyHologram(crate);
     }
 }

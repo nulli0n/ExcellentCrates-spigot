@@ -11,7 +11,6 @@ import su.nightexpress.excellentcrates.api.crate.block.crate.BlockComponent;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePosition;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
 import su.nightexpress.excellentcrates.crates.block.lang.BlocksLang;
-import su.nightexpress.excellentcrates.crates.block.position.DefaultCratePosition;
 import su.nightexpress.excellentcrates.crates.block.position.DefaultCratePositionRegistry;
 import su.nightexpress.excellentcrates.crates.data.CrateDataService;
 import su.nightexpress.nightcore.bridge.BukkitKeys;
@@ -42,8 +41,8 @@ public class BlockLinkService implements BlockLinker {
 
         component.addBlockPosition(worldKey, blockPos);
 
-        CratePosition cratePosition = new DefaultCratePosition(worldKey, blockPos);
-        this.cratePositions.registerPosition(crate.getId(), cratePosition);
+        CratePosition cratePosition = new CratePosition(worldKey, blockPos);
+        this.cratePositions.registerPosition(crate, cratePosition);
         this.dataService.markDirty(crate);
 
         return ActionResult.ok(BlocksLang.LINK_SUCCESS);
@@ -60,7 +59,7 @@ public class BlockLinkService implements BlockLinker {
             component.removeBlockPosition(worldKey, blockPos);
         }
 
-        CratePosition cratePosition = new DefaultCratePosition(worldKey, blockPos);
+        CratePosition cratePosition = new CratePosition(worldKey, blockPos);
         this.cratePositions.unregisterPosition(cratePosition);
         this.dataService.markDirty(crate);
 

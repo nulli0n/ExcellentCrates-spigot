@@ -52,9 +52,7 @@ public class EffectsModuleBootstrap extends BaseModuleBootstrap {
 
         // Initialize effect instance context
 
-        EffectInstanceBootstrapContext instanceContext = new EffectInstanceBootstrapContext(
-            plugin, crateRegistry, effectRegistry
-        );
+        EffectInstanceBootstrapContext instanceContext = new EffectInstanceBootstrapContext(plugin, effectRegistry);
         this.registerComponent(instanceContext);
 
         // Initialize effect model context

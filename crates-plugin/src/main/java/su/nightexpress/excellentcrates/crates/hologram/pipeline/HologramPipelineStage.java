@@ -4,18 +4,18 @@ import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.Crate;
-import su.nightexpress.excellentcrates.api.crate.hologram.HologramHandler;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineChain;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStage;
 import su.nightexpress.excellentcrates.api.crate.pipeline.component.PipelineComponentKeys;
 import su.nightexpress.excellentcrates.api.crate.pipeline.context.PipelineContext;
+import su.nightexpress.excellentcrates.crates.hologram.HologramDisplayService;
 
 @NullMarked
 public class HologramPipelineStage implements PipelineStage {
 
-    private final HologramHandler<?> provider;
+    private final HologramDisplayService provider;
 
-    public HologramPipelineStage(HologramHandler<?> provider) {
+    public HologramPipelineStage(HologramDisplayService provider) {
         this.provider = provider;
     }
 

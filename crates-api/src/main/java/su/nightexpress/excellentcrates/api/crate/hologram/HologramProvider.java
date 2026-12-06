@@ -15,7 +15,7 @@ public interface HologramProvider<T extends HologramSettings> {
         return getType().getId();
     }
 
-    HologramHandler<T> getHandler();
+    HologramRenderer<T> getRenderer();
 
     HologramEditor<T> getEditor();
 

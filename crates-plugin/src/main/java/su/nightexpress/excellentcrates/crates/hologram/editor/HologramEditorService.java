@@ -37,7 +37,7 @@ public class HologramEditorService {
 
         ActionResult result = modifier.apply(component);
         if (result.success()) {
-            this.displayService.remake(crate);
+            this.displayService.rebuildHologram(crate);
             this.dirtyTracker.markDirty(crate);
         }
 

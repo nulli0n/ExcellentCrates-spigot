@@ -35,7 +35,7 @@ public record HologramModuleSettings(Identifier providerId, long updateInterval)
         static final ConfigProperty<Long> UPDATE_INTERVAL = ConfigProperty.of(
             ConfigCodecs.LONG,
             "update_interval",
-            60L,
+            10L,
             "The interval in ticks at which the hologram display should be updated. A lower value means more frequent updates."
         );
     }
