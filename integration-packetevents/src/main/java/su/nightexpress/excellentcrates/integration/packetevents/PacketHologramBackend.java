@@ -6,18 +6,16 @@ import su.nightexpress.engine.bootstrap.ModuleBridge;
 import su.nightexpress.engine.component.NamedComponentBundle;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.engine0.bootstrap.EngineServices;
 import su.nightexpress.engine0.locale.LocaleConsumer;
 import su.nightexpress.engine1.backend.BuiltBackend;
 import su.nightexpress.engine1.backend.ModuleBackend;
+import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
-import su.nightexpress.excellentcrates.api.bootstrap.CratesCodecsRegistrar;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.integration.packetevents.controller.PlayerSessionController;
 import su.nightexpress.excellentcrates.integration.packetevents.lang.PacketHologramLang;
-import su.nightexpress.excellentcrates.integration.packetevents.settings.PacketHologramSettings;
 import su.nightexpress.excellentcrates.integration.packetevents.settings.PacketHologramSettingsCodec;
 import su.nightexpress.excellentcrates.integration.packetevents.ui.PacketHologramUIKeys;
 import su.nightexpress.excellentcrates.integration.packetevents.ui.dialog.PacketHologramSettingsDialog;
@@ -27,12 +25,6 @@ public final class PacketHologramBackend implements ModuleBackend<HologramProvid
 
     private static final Identifier ID   = new Identifier("extension.packetevents_hologram");
     private static final String     NAME = "PacketEvents Hologram Feature";
-
-    private final CratesCodecsRegistrar codecs;
-
-    public PacketHologramBackend(CratesCodecsRegistrar codecs) {
-        this.codecs = codecs;
-    }
 
     @Override
     public BuiltBackend<HologramProvider<?>> bootstrap(ServiceRegistry services, ModuleBridge bridge) {
@@ -50,10 +42,8 @@ public final class PacketHologramBackend implements ModuleBackend<HologramProvid
         HologramPacketManager packetHandler = new HologramPacketManager();
         PacketHologramHandler handler = new PacketHologramHandler(packetHandler);
         PacketHologramEditor editor = new PacketHologramEditor(coreUI);
-        PacketHologramProvider provider = new PacketHologramProvider(handler, editor);
-        PacketHologramSettingsCodec codec = new PacketHologramSettingsCodec(provider);
-
-        this.codecs.registerHologram(provider.getTypeId(), PacketHologramSettings.class, codec);
+        PacketHologramSettingsCodec codec = new PacketHologramSettingsCodec();
+        PacketHologramProvider provider = new PacketHologramProvider(handler, editor, codec);
 
         bundle.addComponent(new PlayerSessionController(plugin, handler));
 

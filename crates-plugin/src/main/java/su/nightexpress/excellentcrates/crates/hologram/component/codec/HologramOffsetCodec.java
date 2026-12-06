@@ -19,8 +19,10 @@ public class HologramOffsetCodec implements ConfigCodec<HologramOffset> {
         double x = config.getOrSet(path + ".x", ConfigCodecs.DOUBLE, 0.0);
         double y = config.getOrSet(path + ".y", ConfigCodecs.DOUBLE, 0.7);
         double z = config.getOrSet(path + ".z", ConfigCodecs.DOUBLE, 0.0);
+        float pitch = config.getOrSet(path + ".pitch", ConfigCodecs.DOUBLE, 0.0).floatValue();
+        float yaw = config.getOrSet(path + ".yaw", ConfigCodecs.DOUBLE, 0.0).floatValue();
 
-        return new StandardHologramOffset(x, y, z);
+        return new StandardHologramOffset(x, y, z, pitch, yaw);
     }
 
     @Override
@@ -28,5 +30,7 @@ public class HologramOffsetCodec implements ConfigCodec<HologramOffset> {
         config.set(path + ".x", value.getX());
         config.set(path + ".y", value.getY());
         config.set(path + ".z", value.getZ());
+        config.set(path + ".pitch", value.getPitch());
+        config.set(path + ".yaw", value.getYaw());
     }
 }

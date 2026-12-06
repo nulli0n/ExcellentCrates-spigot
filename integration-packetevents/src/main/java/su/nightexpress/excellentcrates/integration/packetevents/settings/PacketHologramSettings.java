@@ -4,37 +4,18 @@ import org.bukkit.Color;
 import org.bukkit.entity.Display.Billboard;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramSettings;
-import su.nightexpress.excellentcrates.api.crate.hologram.HologramType;
-import su.nightexpress.excellentcrates.integration.packetevents.PacketHologramProvider;
 
 @NullMarked
 public class PacketHologramSettings implements HologramSettings {
-
-    private final PacketHologramProvider provider;
 
     private Billboard billboard       = Billboard.VERTICAL;
     private boolean   shadow          = true;
     private boolean   seeThrough;
     private double    scale           = 0.8;
     private int       lineWidth       = 200;
-    private int       textOpacity     = -1;
+    private int       textOpacity     = 255;
     private Color     backgroundColor = Color.fromARGB(64, 0, 0, 0);
-
-    public PacketHologramSettings(PacketHologramProvider provider) {
-        this.provider = provider;
-    }
-
-    @Override
-    public HologramProvider<PacketHologramSettings> getProvider() {
-        return this.provider;
-    }
-
-    @Override
-    public HologramType<PacketHologramSettings> getType() {
-        return this.provider.getType();
-    }
 
     public Billboard getBillboard() {
         return billboard;

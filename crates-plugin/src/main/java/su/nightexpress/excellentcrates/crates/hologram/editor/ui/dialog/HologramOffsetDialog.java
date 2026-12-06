@@ -20,9 +20,11 @@ import su.nightexpress.nightcore.ui.dialog.wrap.Dialog;
 @NullMarked
 public class HologramOffsetDialog extends Dialog<HologramOffsetDialogContext> {
 
-    private static final String KEY_X = "x";
-    private static final String KEY_Y = "y";
-    private static final String KEY_Z = "z";
+    private static final String KEY_X     = "x";
+    private static final String KEY_Y     = "y";
+    private static final String KEY_Z     = "z";
+    private static final String KEY_PITCH = "pitch";
+    private static final String KEY_YAW   = "yaw";
 
     @Override
     public WrappedDialog create(Player player, HologramOffsetDialogContext context) {
@@ -43,6 +45,14 @@ public class HologramOffsetDialog extends Dialog<HologramOffsetDialogContext> {
                     DialogInputs.text(KEY_Z, HologramsLang.UI_DIALOG_HOLOGRAM_OFFSET_INPUT_Z)
                         .initial(String.valueOf(currentOffset.getZ()))
                         .maxLength(3)
+                        .build(),
+                    DialogInputs.text(KEY_PITCH, HologramsLang.UI_DIALOG_HOLOGRAM_OFFSET_INPUT_PITCH)
+                        .initial(String.valueOf(currentOffset.getPitch()))
+                        .maxLength(4)
+                        .build(),
+                    DialogInputs.text(KEY_YAW, HologramsLang.UI_DIALOG_HOLOGRAM_OFFSET_INPUT_YAW)
+                        .initial(String.valueOf(currentOffset.getYaw()))
+                        .maxLength(4)
                         .build()
                 )
                 .build()
@@ -56,8 +66,10 @@ public class HologramOffsetDialog extends Dialog<HologramOffsetDialogContext> {
                 double newX = nbtHolder.getDouble(KEY_X, currentOffset.getX());
                 double newY = nbtHolder.getDouble(KEY_Y, currentOffset.getY());
                 double newZ = nbtHolder.getDouble(KEY_Z, currentOffset.getZ());
+                float newPitch = nbtHolder.getFloat(KEY_PITCH, currentOffset.getPitch());
+                float newYaw = nbtHolder.getFloat(KEY_YAW, currentOffset.getYaw());
 
-                StandardHologramOffset newOffset = new StandardHologramOffset(newX, newY, newZ);
+                StandardHologramOffset newOffset = new StandardHologramOffset(newX, newY, newZ, newPitch, newYaw);
 
                 context.onSubmit().accept(newOffset);
             });

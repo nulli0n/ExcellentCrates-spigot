@@ -11,9 +11,17 @@ public interface HologramOffset {
 
     double getZ();
 
+    float getPitch();
+
+    float getYaw();
+
     HologramOffset withX(double x);
 
     HologramOffset withY(double y);
 
     HologramOffset withZ(double z);
+
+    HologramOffset withPitch(float pitch);
+
+    HologramOffset withYaw(float yaw);
 }

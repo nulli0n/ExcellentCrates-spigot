@@ -4,31 +4,34 @@ import org.bukkit.Color;
 import org.bukkit.entity.Display.Billboard;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.excellentcrates.integration.packetevents.PacketHologramProvider;
+import su.nightexpress.engine.bukkit.codec.BukkitColorCodec;
 import su.nightexpress.nightcore.config.FileConfig;
 import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
+import su.nightexpress.nightcore.configuration.codec.ConfigCodecs;
 import su.nightexpress.nightcore.configuration.exception.CodecReadException;
 
 @NullMarked
 public class PacketHologramSettingsCodec implements ConfigCodec<PacketHologramSettings> {
 
-    private final PacketHologramProvider provider;
-
-    public PacketHologramSettingsCodec(PacketHologramProvider provider) {
-        this.provider = provider;
-    }
-
     @Override
     public PacketHologramSettings read(FileConfig config, String path) throws CodecReadException {
-        PacketHologramSettings settings = new PacketHologramSettings(this.provider);
+        PacketHologramSettings settings = new PacketHologramSettings();
 
-        Billboard billboard = config.getOrSet(HologramSettingsSchema.BILLBOARD);
-        boolean shadow = config.getOrSet(HologramSettingsSchema.SHADOW);
-        boolean seeThrough = config.getOrSet(HologramSettingsSchema.SEE_THROUGH);
-        double scale = config.getOrSet(HologramSettingsSchema.SCALE);
-        int lineWidth = config.getOrSet(HologramSettingsSchema.LINE_WIDTH);
-        int textOpacity = config.getOrSet(HologramSettingsSchema.TEXT_OPACITY);
-        Color backgroundColor = config.getOrSet(HologramSettingsSchema.BACKGROUND_COLOR);
+        Billboard billboard = config.getOrSet(path + ".billboard",
+            ConfigCodecs.forEnum(Billboard.class),
+            Billboard.VERTICAL
+        );
+
+        boolean shadow = config.getOrSet(path + ".shadow", ConfigCodecs.BOOLEAN, true);
+        boolean seeThrough = config.getOrSet(path + ".see_through", ConfigCodecs.BOOLEAN, false);
+        double scale = config.getOrSet(path + ".scale", ConfigCodecs.DOUBLE, 0.8D);
+        int lineWidth = config.getOrSet(path + ".line_width", ConfigCodecs.INT, 200);
+        int textOpacity = config.getOrSet(path + ".text_opacity", ConfigCodecs.INT, -1);
+
+        Color backgroundColor = config.getOrSet(path + ".background_color",
+            BukkitColorCodec.INSTANCE,
+            Color.fromARGB(64, 0, 0, 0)
+        );
 
         settings.setBillboard(billboard);
         settings.setShadow(shadow);

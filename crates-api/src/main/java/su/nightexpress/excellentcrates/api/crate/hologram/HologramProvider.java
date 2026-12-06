@@ -4,6 +4,7 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.excellentcrates.api.crate.hologram.editor.HologramEditor;
+import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 
 @NullMarked
 public interface HologramProvider<T extends HologramSettings> {
@@ -17,6 +18,8 @@ public interface HologramProvider<T extends HologramSettings> {
     HologramHandler<T> getHandler();
 
     HologramEditor<T> getEditor();
+
+    ConfigCodec<T> getCodec();
 
     T createDefault();
 }

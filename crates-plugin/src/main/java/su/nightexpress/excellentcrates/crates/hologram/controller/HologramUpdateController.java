@@ -6,17 +6,17 @@ import su.nightexpress.engine.component.BaseTaskController;
 import su.nightexpress.engine1.settings.ReadOnlySettings;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.crates.hologram.HologramDisplayService;
-import su.nightexpress.excellentcrates.crates.hologram.settings.HologramSettings;
+import su.nightexpress.excellentcrates.crates.hologram.settings.HologramModuleSettings;
 
 @NullMarked
 public class HologramUpdateController extends BaseTaskController {
 
-    private final HologramDisplayService             displayService;
-    private final ReadOnlySettings<HologramSettings> settings;
+    private final HologramDisplayService                   displayService;
+    private final ReadOnlySettings<HologramModuleSettings> settings;
 
     public HologramUpdateController(CratesPlugin plugin,
                                     HologramDisplayService displayService,
-                                    ReadOnlySettings<HologramSettings> settings) {
+                                    ReadOnlySettings<HologramModuleSettings> settings) {
         super(plugin);
         this.displayService = displayService;
         this.settings = settings;

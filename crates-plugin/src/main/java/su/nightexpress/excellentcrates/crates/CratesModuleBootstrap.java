@@ -42,12 +42,12 @@ import su.nightexpress.excellentcrates.plugin.bootstrap.CrateCodecs;
 @NullMarked
 public final class CratesModuleBootstrap extends BaseModuleBootstrap {
 
-    private final CrateCodecs   codecs;
+    //private final CrateCodecs   codecs;
     private final CrateBackends backends;
 
     public CratesModuleBootstrap(CrateCodecs codecs, CrateBackends backends) {
         super();
-        this.codecs = codecs;
+        //this.codecs = codecs;
         this.backends = backends;
     }
 
@@ -232,7 +232,7 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
                 hologramBackend.getComponent().ifPresent(this::registerComponent);
 
                 HologramBootstrapContext hologramContext = new HologramBootstrapContext(
-                    plugin, coreUI, this.codecs, dispatcher, dataContext.api, crates, cratePlaceholders,
+                    plugin, coreUI, dispatcher, dataContext.api, crates, cratePlaceholders,
                     blockCoreContext.positions,
                     hologramBackend.handler()
                 );

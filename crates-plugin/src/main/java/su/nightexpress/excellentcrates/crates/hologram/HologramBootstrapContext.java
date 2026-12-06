@@ -30,8 +30,7 @@ import su.nightexpress.excellentcrates.crates.hologram.editor.ui.extension.Holog
 import su.nightexpress.excellentcrates.crates.hologram.lang.HologramsLang;
 import su.nightexpress.excellentcrates.crates.hologram.pipeline.HologramPipelineExecutor;
 import su.nightexpress.excellentcrates.crates.hologram.pipeline.HologramPipelineStage;
-import su.nightexpress.excellentcrates.crates.hologram.settings.HologramSettings;
-import su.nightexpress.excellentcrates.plugin.bootstrap.CrateCodecs;
+import su.nightexpress.excellentcrates.crates.hologram.settings.HologramModuleSettings;
 
 @NullMarked
 public final class HologramBootstrapContext extends NamedBootstrapContext {
@@ -52,7 +51,6 @@ public final class HologramBootstrapContext extends NamedBootstrapContext {
 
     public HologramBootstrapContext(CratesPlugin plugin,
                                     CoreUIService coreUI,
-                                    CrateCodecs codecs,
                                     CrateMessageDispatcher dispatcher,
                                     CrateDirtyTracker dirtyTracker,
                                     CrateRegistry crateRegistry,
@@ -62,10 +60,11 @@ public final class HologramBootstrapContext extends NamedBootstrapContext {
         super(BUNDLE_ID, BUNDLE_NAME);
         plugin.injectLang(HologramsLang.class);
 
-        HologramComponentCodec componentCodec = new HologramComponentCodec(codecs.getHologram());
+        HologramComponentCodec componentCodec = new HologramComponentCodec(provider);
 
         Path settingsPath = plugin.configPath().resolve(SETTINGS_FILE_NAME);
-        SettingsProvider<HologramSettings> settings = new SettingsProvider<HologramSettings>(HologramSettings.DEFAULT);
+        SettingsProvider<HologramModuleSettings> settings = new SettingsProvider<HologramModuleSettings>(
+            HologramModuleSettings.DEFAULT);
 
         HologramHandler<?> handler = provider.getHandler();
 
@@ -89,7 +88,7 @@ public final class HologramBootstrapContext extends NamedBootstrapContext {
         this.addComponent(new HologramEditorDialogRegistrar(coreUI));
         this.addComponent(new HologramEditorMenuRegistrar(plugin, coreUI, uiController));
 
-        this.addComponent(new SettingsController<>(settingsPath, HologramSettings::loadFrom, settings));
+        this.addComponent(new SettingsController<>(settingsPath, HologramModuleSettings::loadFrom, settings));
         this.addComponent(new HologramUpdateController(plugin, displayService, settings));
     }
 

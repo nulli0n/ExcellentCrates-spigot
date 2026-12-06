@@ -29,6 +29,7 @@ import su.nightexpress.nightcore.ui.inventory.item.ItemState;
 import su.nightexpress.nightcore.ui.inventory.item.MenuItem;
 import su.nightexpress.nightcore.ui.inventory.menu.AbstractObjectMenu;
 import su.nightexpress.nightcore.ui.inventory.viewer.ViewerContext;
+import su.nightexpress.nightcore.util.NumberUtil;
 import su.nightexpress.nightcore.util.bukkit.NightItem;
 import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 
@@ -143,9 +144,11 @@ public class HologramOptionsMenu extends AbstractObjectMenu<HologramOptionsMenuC
                     .hideAllComponents()
                     .localized(HologramsLang.UI_INVENTORY_OPTIONS_BUTTON_OFFSET)
                     .replace(ctx -> ctx
-                        .with(SharedPlaceholders.X, () -> String.valueOf(component.getOffset().getX()))
-                        .with(SharedPlaceholders.Y, () -> String.valueOf(component.getOffset().getY()))
-                        .with(SharedPlaceholders.Z, () -> String.valueOf(component.getOffset().getZ()))
+                        .with(SharedPlaceholders.X, () -> NumberUtil.format(component.getOffset().getX()))
+                        .with(SharedPlaceholders.Y, () -> NumberUtil.format(component.getOffset().getY()))
+                        .with(SharedPlaceholders.Z, () -> NumberUtil.format(component.getOffset().getZ()))
+                        .with(SharedPlaceholders.PITCH, () -> NumberUtil.format(component.getOffset().getPitch()))
+                        .with(SharedPlaceholders.YAW, () -> NumberUtil.format(component.getOffset().getYaw()))
                     )
                 )
                 .action(ctx -> this.handleOffset(ctx, component.getOffset()))

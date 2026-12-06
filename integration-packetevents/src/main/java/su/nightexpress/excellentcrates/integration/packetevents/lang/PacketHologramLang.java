@@ -43,6 +43,42 @@ public final class PacketHologramLang {
         )
     );
 
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_SHADOW = UI.register(
+        "dialog.hologram_settings.input.shadow", LocalizedLabels.label(
+            "Shadow"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_SEE_THROUGH = UI.register(
+        "dialog.hologram_settings.input.see_through", LocalizedLabels.label(
+            "See Through"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_SCALE = UI.register(
+        "dialog.hologram_settings.input.scale", LocalizedLabels.label(
+            "Scale"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_LINE_WIDTH = UI.register(
+        "dialog.hologram_settings.input.line_width", LocalizedLabels.label(
+            "Line Width"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_TEXT_OPACITY = UI.register(
+        "dialog.hologram_settings.input.text_opacity", LocalizedLabels.label(
+            "Text Opacity"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_INPUT_BACKGROUND_COLOR = UI.register(
+        "dialog.hologram_settings.input.background_color", LocalizedLabels.label(
+            "Background Color (R, G, B, A)"
+        )
+    );
+
     private PacketHologramLang() {
     }
 }

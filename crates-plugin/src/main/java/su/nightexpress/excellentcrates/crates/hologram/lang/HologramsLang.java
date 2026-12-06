@@ -131,4 +131,12 @@ public class HologramsLang implements LangContainer {
     public static final TextLocale UI_DIALOG_HOLOGRAM_OFFSET_INPUT_Z = LangEntry
         .builder("crates.holograms.editor.ui.dialog.hologram_offset.input.z")
         .text("Z Offset");
+
+    public static final TextLocale UI_DIALOG_HOLOGRAM_OFFSET_INPUT_PITCH = LangEntry
+        .builder("crates.holograms.editor.ui.dialog.hologram_offset.input.pitch")
+        .text("Pitch");
+
+    public static final TextLocale UI_DIALOG_HOLOGRAM_OFFSET_INPUT_YAW = LangEntry
+        .builder("crates.holograms.editor.ui.dialog.hologram_offset.input.yaw")
+        .text("Yaw");
 }

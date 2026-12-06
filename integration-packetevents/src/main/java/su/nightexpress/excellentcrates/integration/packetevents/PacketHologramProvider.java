@@ -8,6 +8,8 @@ import su.nightexpress.excellentcrates.api.crate.hologram.HologramProvider;
 import su.nightexpress.excellentcrates.api.crate.hologram.HologramType;
 import su.nightexpress.excellentcrates.api.crate.hologram.editor.HologramEditor;
 import su.nightexpress.excellentcrates.integration.packetevents.settings.PacketHologramSettings;
+import su.nightexpress.excellentcrates.integration.packetevents.settings.PacketHologramSettingsCodec;
+import su.nightexpress.nightcore.configuration.codec.ConfigCodec;
 
 @NullMarked
 public class PacketHologramProvider implements HologramProvider<PacketHologramSettings> {
@@ -17,12 +19,15 @@ public class PacketHologramProvider implements HologramProvider<PacketHologramSe
         PacketHologramSettings.class
     );
 
-    private final PacketHologramHandler handler;
-    private final PacketHologramEditor  editor;
+    private final PacketHologramHandler       handler;
+    private final PacketHologramEditor        editor;
+    private final PacketHologramSettingsCodec codec;
 
-    public PacketHologramProvider(PacketHologramHandler handler, PacketHologramEditor editor) {
+    public PacketHologramProvider(PacketHologramHandler handler, PacketHologramEditor editor,
+                                  PacketHologramSettingsCodec codec) {
         this.handler = handler;
         this.editor = editor;
+        this.codec = codec;
     }
 
     @Override
@@ -41,7 +46,12 @@ public class PacketHologramProvider implements HologramProvider<PacketHologramSe
     }
 
     @Override
+    public ConfigCodec<PacketHologramSettings> getCodec() {
+        return this.codec;
+    }
+
+    @Override
     public PacketHologramSettings createDefault() {
-        return new PacketHologramSettings(this);
+        return new PacketHologramSettings();
     }
 }

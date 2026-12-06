@@ -103,7 +103,8 @@ public class HologramDisplayService {
 
             Location blockLocation = cratePosition.position().toLocation(world);
             Location hologramLocation = LocationUtil.setCenter3D(blockLocation)
-                .add(offset.getX(), offset.getY(), offset.getZ());
+                .add(offset.getX(), offset.getY(), offset.getZ())
+                .addRotation(offset.getPitch(), offset.getYaw());
 
             HologramRenderContext<T> renderContext = new HologramRenderContext<>(
                 crate,
