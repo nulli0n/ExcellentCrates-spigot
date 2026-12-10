@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.Action;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.NullMarked;
@@ -101,16 +102,18 @@ public class ItemsAdderBlockController extends BaseEventController {
         Player player = event.getPlayer();
         Block block = event.getBlockClicked();
         Location location = block.getLocation();
+        Action action = event.getAction();
 
-        this.handleInteraction(player, location, event);
+        this.handleInteraction(player, location, action, event);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onFurnitureInteract(FurnitureInteractEvent event) {
         Player player = event.getPlayer();
         Location location = event.getBukkitEntity().getLocation();
+        Action action = event.getAction();
 
-        this.handleInteraction(player, location, event);
+        this.handleInteraction(player, location, action, event);
     }
 
     private ActionResult place(Player player, ItemStack itemInHand, Location location) {
@@ -145,9 +148,15 @@ public class ItemsAdderBlockController extends BaseEventController {
         }
     }
 
-    private void handleInteraction(Player player, Location location, Cancellable event) {
+    private void handleInteraction(Player player, Location location, Action action, Cancellable event) {
         boolean isSneaking = player.isSneaking();
-        BlockInteractionType type = isSneaking ? BlockInteractionType.SNEAK_RIGHT : BlockInteractionType.RIGHT;
+        BlockInteractionType type;
+        if (action == Action.LEFT_CLICK_AIR || action == Action.LEFT_CLICK_BLOCK) {
+            type = isSneaking ? BlockInteractionType.SNEAK_LEFT : BlockInteractionType.LEFT;
+        }
+        else {
+            type = isSneaking ? BlockInteractionType.SNEAK_RIGHT : BlockInteractionType.RIGHT;
+        }
 
         ActionResult result = this.interact(player, location, type);
         if (result.reason() != HandlerResult.IGNORE) {
