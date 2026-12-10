@@ -46,8 +46,8 @@ public class RewardLimitComponentCodec implements ConfigCodec<DefaultRewardLimit
     @Override
     public void write(FileConfig config, String path, DefaultRewardLimitComponent value) {
         config.set(path + ".enabled", value.isEnabled());
-        config.set(path + ".global", value.getGlobalOptions());
-        config.set(path + ".individual", value.getIndividualOptions());
+        config.set(path + ".global", LimitOptionsCodec.INSTANCE, value.getGlobalOptions());
+        config.set(path + ".individual", LimitOptionsCodec.INSTANCE, value.getIndividualOptions());
         config.set(path + ".alternative.enabled", value.isAlternativeEnabled());
         config.set(path + ".alternative.reward_id", value.getAlternativeRewardId());
     }
