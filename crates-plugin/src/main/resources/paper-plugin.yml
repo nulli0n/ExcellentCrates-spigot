@@ -1,7 +1,7 @@
 main: su.nightexpress.excellentcrates.ExcellentCratesPlugin
 name: ExcellentCrates
 version: '${version}'
-description: Crates
+description: A modern, feature-rich, modular crate & lootbox plugin with an intuitive in-game GUI editor.
 folia-supported: false
 authors:
   - NightExpress
