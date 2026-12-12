@@ -198,6 +198,8 @@ public class HologramInstance {
     }
 
     private void destroyFor(Player player) {
+        if (this.entityId == null) return;
+
         this.renderer.destroyNodes(player, Collections.singletonList(this.entityId));
     }
 
