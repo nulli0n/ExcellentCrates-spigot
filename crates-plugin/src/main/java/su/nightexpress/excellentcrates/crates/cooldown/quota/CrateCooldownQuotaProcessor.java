@@ -39,6 +39,8 @@ public class CrateCooldownQuotaProcessor implements CrateQuotaProcessor {
 
     @Override
     public ActionResult test(Player player, Crate crate) {
+        if (!this.cooldownService.hasCooldownConfigured(crate)) return ActionResult.ok();
+
         CooldownTimestamp timestamp = this.cooldownService.getExpirationTimestamp(player, crate);
         if (timestamp == null || timestamp.isExpired()) {
             return ActionResult.ok();
