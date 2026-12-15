@@ -9,6 +9,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import su.nightexpress.engine.bukkit.particle.ParticleSpawnOptions;
 import su.nightexpress.engine.bukkit.particle.ParticleSpec;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine1.action.ActionResult;
@@ -25,6 +26,7 @@ import su.nightexpress.excellentcrates.api.effect.crate.EffectComponent;
 import su.nightexpress.excellentcrates.api.effect.editor.EffectEditor;
 import su.nightexpress.excellentcrates.api.effect.editor.EffectEditorContext;
 import su.nightexpress.excellentcrates.effect.component.editor.ui.dialog.context.EffectModelSelectDialogContext;
+import su.nightexpress.excellentcrates.effect.component.editor.ui.dialog.context.EffectSpawnOptionsDialogContext;
 import su.nightexpress.excellentcrates.effect.component.editor.ui.menu.context.EffectEditorMenuContext;
 import su.nightexpress.excellentcrates.effect.lang.EffectsLang;
 
@@ -115,6 +117,29 @@ public class EffectEditorUIController {
         this.dispatcher.handleFeedback(player, crate, result);
     }
 
+    public void openSpawnOptionsDialog(Player player,
+                                       EditableCrateReference crateRef,
+                                       Consumer<ParticleSpawnOptions> onSubmit) {
+        Crate crate = crateRef.get();
+        if (crate == null) {
+            player.closeInventory();
+            return;
+        }
+
+        EffectComponent component = crate.getComponentOrNull(CrateComponentKeys.EFFECT);
+        if (component == null) {
+            player.closeInventory();
+            return;
+        }
+
+        ParticleSpawnOptions currentOptions = component.getParticleSpawnOptions();
+
+        EffectSpawnOptionsDialogContext dgContext = new EffectSpawnOptionsDialogContext(currentOptions, onSubmit);
+
+        ActionResult result = this.coreUI.showDialog(player, EffectEditorUIKeys.DIALOG_SPAWN_OPTIONS, dgContext, null);
+        this.dispatcher.handleFeedback(player, crate, result);
+    }
+
     public boolean handleToggleClick(Player player, EditableCrateReference crateRef, boolean newState) {
         return this.editComponent(player, crateRef, component -> {
             component.setEnabled(newState);
@@ -147,6 +172,21 @@ public class EffectEditorUIController {
         Runnable refreshUI = () -> this.openEffectEditor(player, crateRef, context.backwardNavigator());
 
         this.openEffectModelEditDialog(player, crateRef, descriptor, refreshUI);
+    }
+
+    public void handleSpawnOptionsClick(Player player, EffectEditorMenuContext context) {
+        EditableCrateReference crateRef = context.crateRef();
+        BackwardNavigator navigator = context.backwardNavigator();
+
+        this.openSpawnOptionsDialog(player, crateRef, newOptions -> {
+            boolean success = this.editComponent(player, crateRef, component -> {
+                component.setParticleSpawnOptions(newOptions);
+                return ActionResult.ok();
+            });
+            if (success) {
+                this.openEffectEditor(player, crateRef, navigator);
+            }
+        });
     }
 
     private <T extends EffectModel> void openEffectModelEditDialog(Player player,

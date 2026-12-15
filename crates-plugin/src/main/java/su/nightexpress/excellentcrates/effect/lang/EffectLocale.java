@@ -161,6 +161,48 @@ public final class EffectLocale {
         )
     );
 
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_TITLE = UI.register(
+        "dialog.spawn.options.title", LocalizedLabels.label(
+            TagWrappers.GOLD.and(TagWrappers.UNDERLINED).wrap("Spawn Options")
+        )
+    );
+
+    public static final LocaleKey<LocalizedDialogBody> DIALOG_SPAWN_OPTIONS_BODY = UI.register(
+        "dialog.spawn.options.body", LocalizedDialogBodies.body(
+            "Configure the particle spawn options for the selected " + TagWrappers.GOLD.wrap("effect model") + "."
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_INPUT_COUNT = UI.register(
+        "dialog.spawn.options.input.count", LocalizedLabels.label(
+            "Count"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_INPUT_SPREAD_X = UI.register(
+        "dialog.spawn.options.input.spread_x", LocalizedLabels.label(
+            "Spread X"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_INPUT_SPREAD_Y = UI.register(
+        "dialog.spawn.options.input.spread_y", LocalizedLabels.label(
+            "Spread Y"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_INPUT_SPREAD_Z = UI.register(
+        "dialog.spawn.options.input.spread_z", LocalizedLabels.label(
+            "Spread Z"
+        )
+    );
+
+    public static final LocaleKey<LocalizedLabel> DIALOG_SPAWN_OPTIONS_INPUT_SPEED = UI.register(
+        "dialog.spawn.options.input.speed", LocalizedLabels.label(
+            "Speed"
+        )
+    );
+
     private EffectLocale() {
     }
 }

@@ -1,4 +1,4 @@
-package su.nightexpress.excellentcrates.effect.model.editor;
+package su.nightexpress.excellentcrates.effect.model.editor.ui.dialog;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +13,8 @@ import su.nightexpress.engine.bukkit.particle.ParticleSpec;
 import su.nightexpress.excellentcrates.api.effect.EffectModel;
 import su.nightexpress.excellentcrates.core.SharedPlaceholders;
 import su.nightexpress.excellentcrates.effect.lang.EffectLocale;
+import su.nightexpress.excellentcrates.effect.model.editor.DefaultModelEditorDecorator;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.dialog.context.EffectModelEditorDialogContext;
 import su.nightexpress.nightcore.bridge.dialog.wrap.WrappedDialog;
 import su.nightexpress.nightcore.bridge.dialog.wrap.base.WrappedDialogAfterAction;
 import su.nightexpress.nightcore.bridge.dialog.wrap.body.WrappedDialogBody;
@@ -57,7 +59,7 @@ public class EffectModelEditorDialog extends Dialog<EffectModelEditorDialogConte
         inputs.add(DialogInputs.text(KEY_BASE_PARTICLE, EffectLocale.DIALOG_MODEL_EDITOR_INPUT_BASE_PARTICLE)
             .initial(baseSerialized)
             .maxLength(2048)
-            .width(320)
+            .width(360)
             .build()
         );
         inputs.addAll(editor.createInputs(currentModel));

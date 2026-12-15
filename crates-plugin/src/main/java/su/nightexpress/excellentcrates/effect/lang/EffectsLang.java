@@ -77,6 +77,14 @@ public final class EffectsLang implements LangContainer {
         .appendClick("Click to open")
         .build();
 
+    public static final IconLocale EDITOR_UI_INVENTORY_COMPONENT_BUTTON_SPAWN_OPTIONS = LangEntry
+        .iconBuilder("effect.component.editor.ui.inventory.component.button.spawn_options")
+        .name("Spawn Options")
+        .appendInfo("Opens the spawn options for this effect.")
+        .br()
+        .appendClick("Click to open")
+        .build();
+
     public static final TextLocale EDITOR_UI_DIALOG_MODEL_SELECT_TITLE = LangEntry
         .builder("effect.component.editor.ui.dialog.model.select.title")
         .text(TagWrappers.GOLD.and(TagWrappers.UNDERLINED).wrap("Select Effect Model"));

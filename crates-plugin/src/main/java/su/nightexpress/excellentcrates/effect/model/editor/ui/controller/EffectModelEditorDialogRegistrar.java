@@ -1,12 +1,12 @@
-package su.nightexpress.excellentcrates.effect.model.editor.controller;
+package su.nightexpress.excellentcrates.effect.model.editor.ui.controller;
 
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bukkit.particle.ParticleParser;
 import su.nightexpress.engine.component.StartupComponent;
 import su.nightexpress.engine1.ui.CoreUIService;
-import su.nightexpress.excellentcrates.effect.model.editor.EffectModelEditorDialog;
-import su.nightexpress.excellentcrates.effect.model.editor.EffectModelEditorUIKeys;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.EffectModelEditorUIKeys;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.dialog.EffectModelEditorDialog;
 
 @NullMarked
 public class EffectModelEditorDialogRegistrar implements StartupComponent {

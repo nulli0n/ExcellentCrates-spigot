@@ -153,7 +153,7 @@ public class EffectEditorMenu extends AbstractObjectMenu<EffectEditorMenuContext
 
         items.add(MenuItem.custom()
             .defaultState(ItemState.builder()
-                .icon(NightItem.fromType(Material.REDSTONE)
+                .icon(NightItem.fromType(Material.GLOWSTONE_DUST)
                     .hideAllComponents()
                     .localized(EffectsLang.EDITOR_UI_INVENTORY_COMPONENT_BUTTON_SETTINGS)
                 )
@@ -161,6 +161,19 @@ public class EffectEditorMenu extends AbstractObjectMenu<EffectEditorMenuContext
                 .build()
             )
             .slots(14)
+            .build()
+        );
+
+        items.add(MenuItem.custom()
+            .defaultState(ItemState.builder()
+                .icon(NightItem.fromType(Material.REDSTONE)
+                    .hideAllComponents()
+                    .localized(EffectsLang.EDITOR_UI_INVENTORY_COMPONENT_BUTTON_SPAWN_OPTIONS)
+                )
+                .action(ctx -> this.uiController.handleSpawnOptionsClick(ctx.getPlayer(), menuContext))
+                .build()
+            )
+            .slots(16)
             .build()
         );
     }

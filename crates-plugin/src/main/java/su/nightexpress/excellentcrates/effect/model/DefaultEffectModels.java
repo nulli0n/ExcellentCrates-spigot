@@ -1,4 +1,4 @@
-package su.nightexpress.excellentcrates.effect.data;
+package su.nightexpress.excellentcrates.effect.model;
 
 import java.util.List;
 

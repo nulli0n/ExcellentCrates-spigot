@@ -14,11 +14,11 @@ import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.bootstrap.CratesCodecsRegistrar;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
 import su.nightexpress.excellentcrates.effect.component.EffectComponentBootstrapContext;
-import su.nightexpress.excellentcrates.effect.data.DefaultEffectModels;
 import su.nightexpress.excellentcrates.effect.data.EffectDataBootstrapContext;
 import su.nightexpress.excellentcrates.effect.instance.EffectInstanceBootstrapContext;
 import su.nightexpress.excellentcrates.effect.lang.EffectLocale;
 import su.nightexpress.excellentcrates.effect.lang.EffectsLang;
+import su.nightexpress.excellentcrates.effect.model.DefaultEffectModels;
 import su.nightexpress.excellentcrates.effect.model.EffectModelBootstrapContext;
 
 @NullMarked

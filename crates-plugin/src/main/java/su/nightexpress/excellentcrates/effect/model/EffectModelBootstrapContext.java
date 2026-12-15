@@ -4,7 +4,7 @@ import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
 import su.nightexpress.engine.bukkit.particle.ParticleParser;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine1.ui.CoreUIService;
-import su.nightexpress.excellentcrates.effect.model.editor.controller.EffectModelEditorDialogRegistrar;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.controller.EffectModelEditorDialogRegistrar;
 
 public class EffectModelBootstrapContext extends NamedBootstrapContext {
 

@@ -11,6 +11,8 @@ import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.effect.EffectModel;
 import su.nightexpress.excellentcrates.api.effect.editor.EffectEditor;
 import su.nightexpress.excellentcrates.api.effect.editor.EffectEditorContext;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.EffectModelEditorUIKeys;
+import su.nightexpress.excellentcrates.effect.model.editor.ui.dialog.context.EffectModelEditorDialogContext;
 
 @NullMarked
 public class DefaultModelEditor<T extends EffectModel> implements EffectEditor<T> {
