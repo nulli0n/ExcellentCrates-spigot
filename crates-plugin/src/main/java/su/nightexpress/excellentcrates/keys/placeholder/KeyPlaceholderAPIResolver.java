@@ -33,21 +33,26 @@ public class KeyPlaceholderAPIResolver implements PlaceholderAPIResolver {
         }
 
         // Separate the key ID from the rest of the identifier
-        int lastUnderscore = identifier.lastIndexOf('_');
+        int lastSemicolon = identifier.lastIndexOf(':');
+
+        // Legacy support: if no colon is found, fall back to the last underscore
+        if (lastSemicolon == -1) {
+            lastSemicolon = identifier.lastIndexOf('_');
+        }
 
         // If the last underscore is at or before the prefix, the format is invalid
-        if (lastUnderscore <= PREFIX.length() - 1) {
+        if (lastSemicolon <= PREFIX.length() - 1) {
             return null;
         }
 
-        String keyId = identifier.substring(lastUnderscore + 1);
+        String keyId = identifier.substring(lastSemicolon + 1);
         Identifier id = IdentifierParser.parse(keyId).orElse(null);
         CrateKey key = id == null ? null : this.resolver.resolveKey(id);
         if (key == null) {
             return new PlaceholderAPIResult(null);
         }
 
-        String cleanPlaceholder = "%" + identifier.substring(0, lastUnderscore) + "%";
+        String cleanPlaceholder = "%" + identifier.substring(0, lastSemicolon) + "%";
 
         PlaceholderContext context = PlaceholderContext.builder()
             .apply(this.placeholders.allPlaceholders(key, player))
