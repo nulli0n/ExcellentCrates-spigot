@@ -6,7 +6,7 @@ import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.DatabaseClient;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine0.bootstrap.EngineServices;
+import su.nightexpress.engine.bootstrap.EngineServices;
 import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
@@ -43,7 +43,7 @@ public final class KeysModuleBootstrap extends BaseModuleBootstrap {
         CratesPlugin plugin = services.require(CoreServices.PLUGIN);
         CoreUIService coreUI = services.require(CoreServices.UI);
         DatabaseClient databaseClient = services.require(CoreServices.DATABASE);
-        UserDataManager userDataService = services.require(EngineServices.USER_DATA);
+        UserDataManager userDataService = services.require(EngineServices.USER_SERVICE);
 
         CrateRegistry crates = services.require(CoreServices.CRATE_REGISTRY);
         KeyRegistry keys = new KeyRepository();

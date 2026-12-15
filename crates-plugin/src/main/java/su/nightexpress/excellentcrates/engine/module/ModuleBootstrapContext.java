@@ -11,7 +11,6 @@ import su.nightexpress.excellentcrates.animation.AnimationModuleBootstrap;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.cost.CostModuleBootstrap;
 import su.nightexpress.excellentcrates.crates.CratesModuleBootstrap;
-import su.nightexpress.excellentcrates.effect.EffectsModuleBootstrap;
 import su.nightexpress.excellentcrates.keys.KeysModuleBootstrap;
 import su.nightexpress.excellentcrates.plugin.bootstrap.CrateBackends;
 import su.nightexpress.excellentcrates.plugin.bootstrap.CrateCodecs;
@@ -43,9 +42,9 @@ public class ModuleBootstrapContext {
         if (settings.costEnabled()) {
             this.bootstraps.add(new CostModuleBootstrap());
         }
-        if (settings.effectsEnabled()) {
+        /* if (settings.effectsEnabled()) {
             this.bootstraps.add(new EffectsModuleBootstrap());
-        }
+        } */
         if (settings.keysEnabled()) {
             this.bootstraps.add(new KeysModuleBootstrap());
         }

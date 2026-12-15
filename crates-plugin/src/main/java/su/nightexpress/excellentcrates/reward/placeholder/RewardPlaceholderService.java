@@ -18,6 +18,7 @@ import su.nightexpress.excellentcrates.core.SharedPlaceholders;
 import su.nightexpress.nightcore.util.NumberUtil;
 
 @NullMarked
+@Deprecated
 public class RewardPlaceholderService implements RewardPlaceholders {
 
     private final TinyRegistry<RewardPlaceholder> placeholders;

@@ -9,6 +9,7 @@ import su.nightexpress.excellentcrates.api.animation.AnimationAPI;
 import su.nightexpress.excellentcrates.api.cost.CostAPI;
 import su.nightexpress.excellentcrates.api.crate.CratesAPI;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
+import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessenger;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
 import su.nightexpress.excellentcrates.api.key.KeysAPI;
@@ -41,6 +42,10 @@ public final class CoreServices {
 
     public static final ServiceKey<CrateMessageDispatcher> MESSAGE_DISPATCHER = new ServiceKey<>(
         CrateMessageDispatcher.class, "crate_message_dispatcher"
+    );
+
+    public static final ServiceKey<CrateMessenger> CRATE_MESSENGER = new ServiceKey<>(
+        CrateMessenger.class, "crate_messenger"
     );
 
     public static final ServiceKey<CratesAPI>    CRATES    = new ServiceKey<>(CratesAPI.class, "crates");

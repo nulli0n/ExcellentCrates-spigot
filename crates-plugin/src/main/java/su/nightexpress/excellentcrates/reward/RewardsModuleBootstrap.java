@@ -110,7 +110,7 @@ public class RewardsModuleBootstrap extends BaseModuleBootstrap {
             cratesApi.pipeline().registerExecutor(grantContext.getPipelineExecutor());
             cratesApi.pipeline().registerExecutor(quotaContext.getPipelineExecutor());
 
-            cratesApi.getPlaceholders().registerPlaceholder(evaluationContext.getCratePlaceholder());
+            cratesApi.getPlaceholders().registerCratePlaceholder(evaluationContext.getCratePlaceholder());
         });
 
         // ----------------------------

@@ -9,18 +9,34 @@ import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 
 @NullMarked
-public interface CrateReference {
+public class CrateReference {
 
-    Identifier id();
+    private final Identifier    id;
+    private final CrateRegistry registry;
 
-    @Nullable
-    Crate get();
+    public CrateReference(Identifier id, CrateRegistry registry) {
+        this.id = id;
+        this.registry = registry;
+    }
 
-    default Optional<Crate> optional() {
+    protected CrateReference(CrateReference other) {
+        this.id = other.id();
+        this.registry = other.registry;
+    }
+
+    public Identifier id() {
+        return this.id;
+    }
+
+    public @Nullable Crate get() {
+        return this.registry.get(this.id);
+    }
+
+    public Optional<Crate> optional() {
         return Optional.ofNullable(this.get());
     }
 
-    default Crate require() {
+    public Crate require() {
         Crate crate = this.get();
         if (crate == null) throw new IllegalStateException("Crate '" + this.id() + "' no longer exists.");
         return crate;

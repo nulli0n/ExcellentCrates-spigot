@@ -1,0 +1,60 @@
+package su.nightexpress.excellentcrates.effect.component.editor.ui.extension;
+
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.jspecify.annotations.NullMarked;
+
+import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
+import su.nightexpress.excellentcrates.api.effect.crate.EffectComponent;
+import su.nightexpress.excellentcrates.core.SharedPlaceholders;
+import su.nightexpress.excellentcrates.effect.component.editor.ui.EffectEditorUIController;
+import su.nightexpress.excellentcrates.effect.lang.EffectsLang;
+import su.nightexpress.nightcore.core.config.CoreLang;
+import su.nightexpress.nightcore.ui.inventory.item.ItemState;
+import su.nightexpress.nightcore.ui.inventory.item.MenuItem;
+import su.nightexpress.nightcore.util.bukkit.NightItem;
+
+@NullMarked
+public class EffectComponentEditorExtension implements CrateEditorExtension {
+
+    private static final Identifier ID = new Identifier("effect");
+
+    private final EffectEditorUIController uiController;
+
+    public EffectComponentEditorExtension(EffectEditorUIController uiController) {
+        this.uiController = uiController;
+    }
+
+    @Override
+    public Identifier getId() {
+        return ID;
+    }
+
+    @Override
+    public MenuItem createButton(CrateEditorContext editorContext, int slot) {
+        EffectComponent component = editorContext.crate().getComponentOrNull(CrateComponentKeys.EFFECT);
+        boolean enabled = component != null && component.isEnabled();
+
+        return MenuItem.custom()
+            .defaultState(ItemState.builder()
+                .icon(NightItem.fromType(Material.BLAZE_POWDER)
+                    .hideAllComponents()
+                    .localized(EffectsLang.EDITOR_UI_EXTENSION_BUTTON)
+                    .replace(ctx -> ctx
+                        .with(SharedPlaceholders.STATE, () -> CoreLang.STATE_ENABLED_DISALBED.get(enabled))
+                    )
+                )
+                .action(ctx -> this.click(ctx.getPlayer(), editorContext))
+                .build()
+            )
+            .slots(slot)
+            .build();
+    }
+
+    private void click(Player player, CrateEditorContext ctx) {
+        this.uiController.openEffectEditor(player, ctx.crateRef(), ctx.navigator());
+    }
+}

@@ -2,8 +2,9 @@ package su.nightexpress.excellentcrates.api.effect.crate;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.bukkit.particle.ParticleSpawnOptions;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponent;
-import su.nightexpress.nightcore.bridge.key.AdaptedKey;
+import su.nightexpress.excellentcrates.api.effect.EffectModel;
 
 @NullMarked
 public interface EffectComponent extends CrateComponent {
@@ -12,7 +13,11 @@ public interface EffectComponent extends CrateComponent {
 
     void setEnabled(boolean enabled);
 
-    AdaptedKey getProfileKey();
+    EffectModel getModel();
 
-    void setProfileKey(AdaptedKey profileKey);
+    void setModel(EffectModel model);
+
+    ParticleSpawnOptions getParticleSpawnOptions();
+
+    void setParticleSpawnOptions(ParticleSpawnOptions options);
 }

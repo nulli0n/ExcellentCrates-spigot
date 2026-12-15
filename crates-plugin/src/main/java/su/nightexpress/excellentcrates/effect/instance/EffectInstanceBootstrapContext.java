@@ -3,9 +3,9 @@ package su.nightexpress.excellentcrates.effect.instance;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.context.NamedBootstrapContext;
+import su.nightexpress.engine.bukkit.particle.ParticleSpawner;
 import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
-import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
 import su.nightexpress.excellentcrates.effect.instance.controller.EffectInstanceTickController;
 
 @NullMarked
@@ -19,10 +19,10 @@ public class EffectInstanceBootstrapContext extends NamedBootstrapContext {
     private final EffectInstancePositionObserver positionObserver;
 
     public EffectInstanceBootstrapContext(CratesPlugin plugin,
-                                          EffectRegistry effectRegistry) {
+                                          ParticleSpawner particleSpawner) {
         super(ID, NAME);
 
-        this.instanceService = new EffectInstanceService(effectRegistry);
+        this.instanceService = new EffectInstanceService(particleSpawner);
         this.positionObserver = new EffectInstancePositionObserver(this.instanceService);
 
         this.addComponent(new EffectInstanceTickController(plugin, instanceService));

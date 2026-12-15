@@ -2,67 +2,69 @@ package su.nightexpress.excellentcrates.effect;
 
 import org.jspecify.annotations.NullMarked;
 
+import su.nightexpress.engine.bootstrap.EngineServices;
+import su.nightexpress.engine.bukkit.particle.ParticleSystem;
 import su.nightexpress.engine.component.BaseModuleBootstrap;
 import su.nightexpress.engine.component.ComponentBundle;
+import su.nightexpress.engine.locale.LocaleConsumer;
 import su.nightexpress.engine.service.ServiceRegistry;
 import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CoreServices;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
+import su.nightexpress.excellentcrates.api.bootstrap.CratesCodecsRegistrar;
 import su.nightexpress.excellentcrates.api.crate.dispatcher.CrateMessageDispatcher;
-import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
-import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
-import su.nightexpress.excellentcrates.effect.crate.component.EffectComponentBootstrapContext;
-import su.nightexpress.excellentcrates.effect.crate.editor.EffectComponentEditorBootstrapContext;
+import su.nightexpress.excellentcrates.effect.component.EffectComponentBootstrapContext;
+import su.nightexpress.excellentcrates.effect.data.DefaultEffectModels;
 import su.nightexpress.excellentcrates.effect.data.EffectDataBootstrapContext;
 import su.nightexpress.excellentcrates.effect.instance.EffectInstanceBootstrapContext;
+import su.nightexpress.excellentcrates.effect.lang.EffectLocale;
 import su.nightexpress.excellentcrates.effect.lang.EffectsLang;
 import su.nightexpress.excellentcrates.effect.model.EffectModelBootstrapContext;
-import su.nightexpress.excellentcrates.effect.registry.DefaultEffectRegistry;
 
 @NullMarked
 public class EffectsModuleBootstrap extends BaseModuleBootstrap {
+
+    private final CratesCodecsRegistrar codecs;
+    private final ParticleSystem        particles;
+
+    public EffectsModuleBootstrap(CratesCodecsRegistrar codecs, ParticleSystem particles) {
+        super();
+        this.codecs = codecs;
+        this.particles = particles;
+    }
 
     @Override
     public void onRegister(ServiceRegistry services) {
         CratesPlugin plugin = services.require(CoreServices.PLUGIN);
         CoreUIService coreUI = services.require(CoreServices.UI);
         CrateMessageDispatcher dispatcher = services.require(CoreServices.MESSAGE_DISPATCHER);
+        LocaleConsumer localeConsumer = services.require(EngineServices.LOCALE_CONSUMER);
 
-        CrateRegistry crateRegistry = services.require(CoreServices.CRATE_REGISTRY);
-        EffectRegistry effectRegistry = new DefaultEffectRegistry();
-
+        localeConsumer.consume(EffectLocale.ROOT);
         plugin.injectLang(EffectsLang.class);
 
-        // Initialize effect data context
+        EffectDataBootstrapContext dataContext = new EffectDataBootstrapContext(services, this.codecs, this.particles);
 
-        EffectDataBootstrapContext dataContext = new EffectDataBootstrapContext(plugin, effectRegistry);
-        this.registerComponent(dataContext);
-
-        // Initialize effect component context
-
-        EffectComponentBootstrapContext componentContext = new EffectComponentBootstrapContext();
-        this.registerComponent(componentContext);
-
-        // Initialize effect component editor context
-
-        EffectComponentEditorBootstrapContext componentEditorContext = new EffectComponentEditorBootstrapContext(
-            plugin, coreUI, dispatcher, crateRegistry, effectRegistry
+        EffectComponentBootstrapContext componentContext = new EffectComponentBootstrapContext(
+            plugin, coreUI, dispatcher, dataContext.effectRegistry, this.codecs.effect()
         );
-        this.registerComponent(componentEditorContext);
 
-        // Initialize effect instance context
+        EffectModelBootstrapContext modelContext = new EffectModelBootstrapContext(coreUI, this.particles.parser());
 
-        EffectInstanceBootstrapContext instanceContext = new EffectInstanceBootstrapContext(plugin, effectRegistry);
+        EffectInstanceBootstrapContext instanceContext = new EffectInstanceBootstrapContext(
+            plugin, this.particles.spawner()
+        );
+
+        DefaultEffectModels.registerDefaults(dataContext.effectRegistrar, coreUI);
+
+        this.registerComponent(dataContext);
+        this.registerComponent(componentContext);
+        this.registerComponent(modelContext);
         this.registerComponent(instanceContext);
-
-        // Initialize effect model context
-
-        EffectModelBootstrapContext modelContext = new EffectModelBootstrapContext();
-        modelContext.getModels().forEach(effectRegistry::registerModel);
 
         this.bridge.requireAvailable(CoreServices.CRATES, cratesApi -> {
             cratesApi.data().registerExtension(componentContext.getDataExtension());
-            cratesApi.editor().registerExtension(componentEditorContext.getEditorExtension());
+            cratesApi.editor().registerExtension(componentContext.getEditorExtension());
             cratesApi.blocks().ifPresent(blocksApi -> {
                 blocksApi.addObserver(instanceContext.getPositionObserver());
             });

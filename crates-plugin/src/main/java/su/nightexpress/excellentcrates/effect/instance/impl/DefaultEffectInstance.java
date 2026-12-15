@@ -6,15 +6,16 @@ import org.bukkit.World;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import su.nightexpress.engine.bukkit.particle.ParticleEffect;
+import su.nightexpress.engine.bukkit.particle.ParticleSpawnOptions;
+import su.nightexpress.engine.bukkit.particle.ParticleSpawner;
 import su.nightexpress.excellentcrates.api.crate.Crate;
 import su.nightexpress.excellentcrates.api.crate.block.position.CratePosition;
 import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
-import su.nightexpress.excellentcrates.api.effect.EffectBaseSettings;
+import su.nightexpress.excellentcrates.api.effect.EffectFrames;
 import su.nightexpress.excellentcrates.api.effect.EffectInstance;
-import su.nightexpress.excellentcrates.api.effect.EffectProfile;
-import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
+import su.nightexpress.excellentcrates.api.effect.EffectModel;
 import su.nightexpress.excellentcrates.api.effect.crate.EffectComponent;
+import su.nightexpress.excellentcrates.api.effect.particle.ParticleEmitter;
 import su.nightexpress.nightcore.util.LocationUtil;
 import su.nightexpress.nightcore.util.geodata.pos.ChunkPos;
 
@@ -39,15 +40,21 @@ public class DefaultEffectInstance implements EffectInstance {
         this.pauseTicksLeft = 0;
     }
 
-    @Override
-    public void tick(EffectRegistry registry) {
+    private @Nullable World getWorld() {
         World world = this.cachedWorld;
         if (world == null) {
             world = Bukkit.getWorld(this.position.worldKey().bukkit());
-            if (world == null) return;
+            if (world == null) return null;
 
             this.cachedWorld = world;
         }
+        return world;
+    }
+
+    @Override
+    public void tick(ParticleSpawner spawner) {
+        World world = this.getWorld();
+        if (world == null) return;
         if (!this.chunkPos.isLoaded(world)) {
             return;
         }
@@ -56,17 +63,15 @@ public class DefaultEffectInstance implements EffectInstance {
         if (component == null || !component.isEnabled()) return;
 
         // Dynamic lookup allows hot-reloading configurations mid-animation
-        EffectProfile<?> profile = registry.getProfile(component.getProfileKey());
-        if (profile == null) return;
-
-        EffectBaseSettings settings = profile.baseSettings();
+        EffectModel model = component.getModel();
+        EffectFrames frames = model.getFrames();
 
         if (this.pauseTicksLeft > 0) {
             this.pauseTicksLeft--;
             return;
         }
 
-        if (this.currentStep % settings.tickInterval() != 0) {
+        if (this.currentStep % frames.tickInterval() != 0) {
             this.currentStep++;
             return;
         }
@@ -77,14 +82,16 @@ public class DefaultEffectInstance implements EffectInstance {
             this.cachedLocation = location;
         }
 
-        ParticleEffect<?> effect = settings.effect();
+        ParticleSpawnOptions spawnOptions = component.getParticleSpawnOptions();
+        ParticleEmitter emitter = (loc, particle) -> spawner.spawn(particle, loc, spawnOptions);
 
-        profile.play(location.clone(), effect, this.currentStep);
+        model.emitFrame(location.clone(), this.currentStep, emitter);
+
         this.currentStep++;
 
-        if (this.currentStep >= settings.maxFrames()) {
+        if (this.currentStep >= frames.maxFrames()) {
             this.currentStep = 0;
-            this.pauseTicksLeft = settings.pauseTicks();
+            this.pauseTicksLeft = frames.pauseTicks();
         }
     }
 }

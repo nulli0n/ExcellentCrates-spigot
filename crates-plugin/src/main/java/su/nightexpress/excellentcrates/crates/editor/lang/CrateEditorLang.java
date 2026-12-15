@@ -49,6 +49,13 @@ public final class CrateEditorLang implements LangContainer {
                 " has been deleted successfully!"
         );
 
+    public static final MessageLocale DELETION_FAILED = LangEntry
+        .builder("crates.editor.deletion.failed")
+        .chatMessage(
+            Sound.ENTITY_VILLAGER_NO,
+            "Failed to delete crate " + TagWrappers.WHITE.wrap(CommonPlaceholders.GENERIC_VALUE) + "."
+        );
+
     public static final TextLocale UI_INVENTORY_CRATES_TITLE = LangEntry
         .builder("crates.editor.ui.inventory.crates.title")
         .text("Crates Editor • All Crates");

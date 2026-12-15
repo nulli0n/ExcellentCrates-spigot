@@ -9,6 +9,7 @@ import su.nightexpress.excellentcrates.api.crate.Crate;
 
 @NullMarked
 @FunctionalInterface
+@Deprecated
 public interface CrateEditorHook {
 
     ActionResult modify(Function<Crate, ActionResult> modifier);

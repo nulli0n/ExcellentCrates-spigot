@@ -9,11 +9,13 @@ import org.bukkit.plugin.PluginManager;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import su.nightexpress.engine.bootstrap.EngineServices;
 import su.nightexpress.engine.component.ComponentBundle;
 import su.nightexpress.engine.component.ModuleBootstrap;
 import su.nightexpress.engine.placeholder.PlaceholderAPIResolver;
+import su.nightexpress.engine.plugin.DefaultPluginPaths;
+import su.nightexpress.engine.plugin.PluginPaths;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine0.bootstrap.EngineServices;
 import su.nightexpress.engine1.dispatcher.MessageDispatcher;
 import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.engine1.ui.menu.MenuRegistry;
@@ -29,12 +31,14 @@ import su.nightexpress.excellentcrates.api.engine.event.ExcellentCratesModulesRe
 import su.nightexpress.excellentcrates.api.engine.event.ExcellentCratesPreBootstrapEvent;
 import su.nightexpress.excellentcrates.core.SharedDirectories;
 import su.nightexpress.excellentcrates.core.crate.CratePlaceholderService;
+import su.nightexpress.excellentcrates.core.dispatcher.DefaultCrateMessenger;
 import su.nightexpress.excellentcrates.core.dispatcher.StandardMessageDispatcher;
 import su.nightexpress.excellentcrates.core.lang.Lang;
 import su.nightexpress.excellentcrates.core.permission.Perms;
 import su.nightexpress.excellentcrates.core.ui.DefaultCoreUIService;
 import su.nightexpress.excellentcrates.core.ui.DefaultMenuRegistry;
 import su.nightexpress.excellentcrates.crates.registry.DefaultCrateRegistry;
+import su.nightexpress.excellentcrates.effect.EffectsFeature;
 import su.nightexpress.excellentcrates.engine.command.PluginCommandRegistrar;
 import su.nightexpress.excellentcrates.engine.config.PluginConfigBootstrapContext;
 import su.nightexpress.excellentcrates.engine.database.DatabaseBootstrapContext;
@@ -89,6 +93,7 @@ public class ExcellentCratesPlugin extends NightPlugin implements CratesPlugin {
         ServiceRegistry services = new ServiceRegistry();
         CrateBackends backends = new CrateBackends();
         CrateCodecs codecs = new CrateCodecs();
+        PluginPaths paths = DefaultPluginPaths.standard(this.dataPath());
 
         ConfigCodecs.register(CooldownOptions.class, CooldownOptionsCodec.INSTANCE);
 
@@ -96,7 +101,9 @@ public class ExcellentCratesPlugin extends NightPlugin implements CratesPlugin {
 
         // Create bootstrap contexts for configuration, database, and modules
         PluginConfigBootstrapContext configContext = new PluginConfigBootstrapContext(this);
-        PluginLocaleBootstrapContext localeContext = new PluginLocaleBootstrapContext(this);
+        PluginLocaleBootstrapContext localeContext = new PluginLocaleBootstrapContext(
+            this, configContext.settings.get()::prefix
+        );
         DatabaseBootstrapContext dbContext = new DatabaseBootstrapContext(this);
 
         // Create core services and dependencies
@@ -112,10 +119,14 @@ public class ExcellentCratesPlugin extends NightPlugin implements CratesPlugin {
         services.register(CoreServices.CRATE_REGISTRY, new DefaultCrateRegistry());
         services.register(CoreServices.CRATE_PLACEHOLDERS, cratePlaceholders);
         services.register(CoreServices.MESSAGE_DISPATCHER, crateDispatcher);
+        services.register(CoreServices.CRATE_MESSENGER, new DefaultCrateMessenger(
+            localeContext.dispatcher, cratePlaceholders)
+        );
+        services.register(EngineServices.PATHS, paths);
         services.register(EngineServices.LOCALE_VIEW, localeContext.registry);
         services.register(EngineServices.LOCALE_CONSUMER, localeContext.session);
         services.register(EngineServices.LOCALE_RELOADER, localeContext.reloader);
-        services.register(EngineServices.USER_DATA, this.getUserDataManager());
+        services.register(EngineServices.USER_SERVICE, this.getUserDataManager());
 
         this.core.addComponent(configContext.getComponent());
         this.core.addComponent(localeContext.getComponent());
@@ -130,6 +141,8 @@ public class ExcellentCratesPlugin extends NightPlugin implements CratesPlugin {
         if (Plugins.isInstalled("packetevents")) {
             features.add(new PacketHologramFeature());
         }
+
+        features.add(new EffectsFeature());
 
         this.startCore(services, codecs, backends, features, () -> {
             localeContext.session.finish();

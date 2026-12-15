@@ -16,9 +16,9 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.Crate;
+import su.nightexpress.excellentcrates.api.crate.editor.EditableCrateReference;
 import su.nightexpress.excellentcrates.api.crate.item.ICrateItemFactory;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
-import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIController;
 import su.nightexpress.excellentcrates.crates.editor.ui.menu.context.CrateBrowseMenuContext;
@@ -35,27 +35,27 @@ import su.nightexpress.nightcore.util.bukkit.NightItem;
 public class CrateBrowseMenu extends AbstractObjectMenu<CrateBrowseMenuContext> {
 
     private final CrateEditorUIController controller;
-    private final CrateRegistry           registry;
     private final ICrateItemFactory       itemFactory;
     private final CratePlaceholders       cratePlaceholders;
 
-    private final ItemPopulator<Crate> crateItemPopulator;
+    private final ItemPopulator<EditableCrateReference> crateItemPopulator;
 
     public CrateBrowseMenu(CratesPlugin plugin,
                            CrateEditorUIController controller,
-                           CrateRegistry registry,
                            ICrateItemFactory renderer,
                            CratePlaceholders cratePlaceholders) {
         super(plugin, MenuType.GENERIC_9X5, CrateEditorLang.UI_INVENTORY_CRATES_TITLE
             .text(), CrateBrowseMenuContext.class);
         this.controller = controller;
-        this.registry = registry;
         this.itemFactory = renderer;
         this.cratePlaceholders = cratePlaceholders;
 
-        this.crateItemPopulator = ItemPopulator.builder(Crate.class)
+        this.crateItemPopulator = ItemPopulator.builder(EditableCrateReference.class)
             .slots(IntStream.range(0, 36).toArray())
-            .itemProvider((context, crate) -> {
+            .itemProvider((context, crateRef) -> {
+                Crate crate = crateRef.get();
+                if (crate == null) return null;
+
                 return this.itemFactory.renderCrateIcon(crate)
                     .localized(CrateEditorLang.UI_INVENTORY_CRATES_BUTTON_CRATE)
                     .hideAllComponents()
@@ -123,9 +123,10 @@ public class CrateBrowseMenu extends AbstractObjectMenu<CrateBrowseMenuContext> 
 
     @Override
     public void onPrepare(ViewerContext context, InventoryView view, Inventory inventory, List<MenuItem> items) {
-        List<Crate> crates = this.registry.values()
+        CrateBrowseMenuContext menuContext = this.getObject(context);
+        List<EditableCrateReference> crates = menuContext.crateRefs()
             .stream()
-            .sorted(Comparator.comparing(Crate::idString))
+            .sorted(Comparator.comparing(ref -> ref.id().value()))
             .toList();
 
         this.crateItemPopulator.populateTo(context, crates, items);
@@ -146,11 +147,11 @@ public class CrateBrowseMenu extends AbstractObjectMenu<CrateBrowseMenuContext> 
         menuContext.moveBackward(context.getPlayer());
     }
 
-    private void handleCrateClick(ActionContext context, Crate crate) {
+    private void handleCrateClick(ActionContext context, EditableCrateReference crateRef) {
         Player player = context.getPlayer();
         CrateBrowseMenuContext menuContext = this.getObject(context);
 
-        this.controller.onBrowseMenuCrateClick(player, crate, menuContext);
+        this.controller.onBrowseMenuCrateClick(player, crateRef, menuContext);
 
     }
 

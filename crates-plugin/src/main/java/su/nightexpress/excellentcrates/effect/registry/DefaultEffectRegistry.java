@@ -1,81 +1,103 @@
 package su.nightexpress.excellentcrates.effect.registry;
 
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import su.nightexpress.engine.id.IdentifiableRegistry;
 import su.nightexpress.engine.id.Identifier;
-import su.nightexpress.excellentcrates.api.effect.EffectModel;
-import su.nightexpress.excellentcrates.api.effect.EffectProfile;
-import su.nightexpress.excellentcrates.api.effect.EffectRegistry;
-import su.nightexpress.nightcore.bridge.key.AdaptedKey;
-import su.nightexpress.nightcore.bridge.key.KeyedRegistry;
+import su.nightexpress.excellentcrates.api.effect.EffectDescriptor;
+import su.nightexpress.excellentcrates.api.effect.EffectDisplay;
+import su.nightexpress.excellentcrates.api.effect.registry.EffectRegistry;
 
 @NullMarked
 public class DefaultEffectRegistry implements EffectRegistry {
 
-    private final IdentifiableRegistry<EffectModel<?>> models;
-    private final KeyedRegistry<EffectProfile<?>>      profiles;
+    private static final Logger LOGGER = LoggerFactory.getLogger(DefaultEffectRegistry.class);
+
+    private final Map<Identifier, EffectDescriptor<?>> id2DescriptorMap;
+    private final Map<Identifier, EffectDisplay>       id2DisplayMap;
+
+    private @Nullable Identifier defaultDescriptorId;
 
     public DefaultEffectRegistry() {
-        this.models = new IdentifiableRegistry<>();
-        this.profiles = new KeyedRegistry<>();
+        this.id2DescriptorMap = new ConcurrentHashMap<>();
+        this.id2DisplayMap = new ConcurrentHashMap<>();
+    }
+
+    @Override
+    public boolean hasDefaultDescriptor() {
+        return this.defaultDescriptorId != null;
     }
 
     @Override
     public void clear() {
-        // Clear both models and profiles
-        this.models.clear();
-        this.profiles.clear();
+        this.clearDescriptors();
+        this.clearDisplays();
     }
 
     @Override
-    public void clearModels() {
-        // Clear only the models
-        this.models.clear();
+    public void clearDescriptors() {
+        this.id2DescriptorMap.clear();
     }
 
     @Override
-    public void clearProfiles() {
-        // Clear only the profiles
-        this.profiles.clear();
+    public void clearDisplays() {
+        this.id2DisplayMap.clear();
     }
 
     @Override
-    public @Nullable EffectModel<?> getModel(Identifier id) {
-        // Retrieve the model by its identifier
-        return this.models.get(id);
+    public void registerDescriptor(EffectDescriptor<?> provider) {
+        this.id2DescriptorMap.put(provider.id(), provider);
     }
 
     @Override
-    public Set<EffectModel<?>> getModels() {
-        // Retrieve all models
-        return this.models.values();
+    public void registerDefaultDescriptor(EffectDescriptor<?> provider) {
+        this.registerDescriptor(provider);
+
+        if (this.defaultDescriptorId != null) {
+            LOGGER.warn("Overriding previous default descriptor with ID: {}", this.defaultDescriptorId);
+        }
+
+        this.defaultDescriptorId = provider.id();
+        LOGGER.info("Registered default descriptor with ID: {}", provider.id());
     }
 
     @Override
-    public @Nullable EffectProfile<?> getProfile(AdaptedKey key) {
-        // Retrieve the profile by its key
-        return this.profiles.get(key);
+    public @Nullable EffectDescriptor<?> getDescriptor(Identifier id) {
+        return this.id2DescriptorMap.get(id);
     }
 
     @Override
-    public Set<EffectProfile<?>> getProfiles() {
-        // Retrieve all profiles
-        return this.profiles.values();
+    public Set<EffectDescriptor<?>> getDescriptors() {
+        return Set.copyOf(this.id2DescriptorMap.values());
     }
 
     @Override
-    public void registerModel(EffectModel<?> model) {
-        // Register the model
-        this.models.register(model);
+    public void registerDisplay(Identifier typeId, EffectDisplay display) {
+        this.id2DisplayMap.put(typeId, display);
     }
 
     @Override
-    public void registerProfile(EffectProfile<?> profile) {
-        // Register the profile
-        this.profiles.register(profile);
+    public @Nullable EffectDisplay getDisplay(Identifier typeId) {
+        return this.id2DisplayMap.get(typeId);
+    }
+
+    @Override
+    public EffectDisplay getDisplayOrDefault(EffectDescriptor<?> descriptor) {
+        return this.id2DisplayMap.getOrDefault(descriptor.id(), descriptor.defaultDisplay());
+    }
+
+    @Override
+    public Optional<EffectDescriptor<?>> findDefaultDescriptor() {
+        if (this.defaultDescriptorId == null) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(this.getDescriptor(this.defaultDescriptorId));
     }
 }

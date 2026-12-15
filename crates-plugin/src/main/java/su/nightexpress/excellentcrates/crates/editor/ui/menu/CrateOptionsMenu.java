@@ -17,7 +17,6 @@ import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.MenuType;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.id.Identifier;
 import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.engine1.ui.menu.BackwardNavigator;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
@@ -26,8 +25,7 @@ import su.nightexpress.excellentcrates.api.crate.data.extension.PositionedExtens
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorContext;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorHook;
-import su.nightexpress.excellentcrates.api.crate.registry.CrateReference;
-import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
+import su.nightexpress.excellentcrates.api.crate.editor.EditableCrateReference;
 import su.nightexpress.excellentcrates.crates.editor.lang.CrateEditorLang;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIController;
 import su.nightexpress.excellentcrates.crates.editor.ui.menu.context.CrateOptionsMenuContext;
@@ -49,17 +47,14 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
         37, 38, 39, 40, 41, 42, 43
     };
 
-    private final CrateRegistry                      registry;
     private final TinyRegistry<CrateEditorExtension> extensions;
     private final CrateEditorUIController            controller;
 
     public CrateOptionsMenu(CratesPlugin plugin,
-                            CrateRegistry registry,
                             TinyRegistry<CrateEditorExtension> extensions,
                             CrateEditorUIController controller) {
         super(plugin, MenuType.GENERIC_9X6, CrateEditorLang.UI_INVENTORY_CRATE_OPTIONS_TITLE
             .text(), CrateOptionsMenuContext.class);
-        this.registry = registry;
         this.extensions = extensions;
         this.controller = controller;
     }
@@ -104,14 +99,10 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
 
     @Override
     public void onPrepare(ViewerContext context, InventoryView view, Inventory inventory, List<MenuItem> items) {
-        Player player = context.getPlayer();
         CrateOptionsMenuContext menuContext = this.getObject(context);
-        Identifier crateId = menuContext.crateId();
-        Crate crate = this.registry.get(crateId);
-        if (crate == null) return;
 
         this.renderButtons(items);
-        this.renderExtensions(player, crate, inventory, menuContext, items);
+        items.addAll(this.renderExtensions(menuContext, inventory));
     }
 
     @Override
@@ -138,20 +129,22 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
             .build());
     }
 
-    private void renderExtensions(Player player, Crate crate, Inventory inventory, CrateOptionsMenuContext menuContext,
-                                  List<MenuItem> items) {
-        Identifier crateId = crate.id();
-        CrateReference crateRef = this.registry.createReference(crate);
-        CrateEditorHook hook = modifier -> this.controller.onExtensionModify(player, crateId, modifier);
+    private List<MenuItem> renderExtensions(CrateOptionsMenuContext menuContext, Inventory inventory) {
+        EditableCrateReference crateRef = menuContext.crateRef();
+        Crate crate = crateRef.get();
+        if (crate == null) return List.of();
 
-        BackwardNavigator backToCrateSettings = user -> {
-            this.controller.backToCrateSettings(user, crateId, menuContext.backwardNavigator());
+        List<MenuItem> items = new ArrayList<>();
+        CrateEditorHook hook = crateRef::edit;
+
+        BackwardNavigator navigator = user -> {
+            this.controller.openCrateOptionsMenu(user, crateRef, menuContext.backwardNavigator());
         };
 
         List<CrateEditorExtension> unpositionedExtensions = new ArrayList<>();
         Set<Integer> occupiedSlots = new HashSet<>();
 
-        CrateEditorContext editorContext = new CrateEditorContext(crate, crateRef, hook, backToCrateSettings);
+        CrateEditorContext editorContext = new CrateEditorContext(crate, crateRef, hook, navigator);
 
         this.extensions.forEach(extension -> {
             if (extension instanceof PositionedExtension positioned) {
@@ -179,6 +172,8 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
 
             items.add(extension.createButton(editorContext, slot));
         }
+
+        return items;
     }
 
     private void handleBack(ActionContext context) {
@@ -190,8 +185,8 @@ public class CrateOptionsMenu extends AbstractObjectMenu<CrateOptionsMenuContext
     private void handleDelete(ActionContext context) {
         Player player = context.getPlayer();
         CrateOptionsMenuContext menuContext = this.getObject(context);
-        Identifier crateId = menuContext.crateId();
+        EditableCrateReference crateId = menuContext.crateRef();
 
-        this.controller.onOptionsMenuDeleteClick(player, crateId, menuContext);
+        this.controller.onOptionsMenuDeleteClick(player, crateId, menuContext.backwardNavigator());
     }
 }

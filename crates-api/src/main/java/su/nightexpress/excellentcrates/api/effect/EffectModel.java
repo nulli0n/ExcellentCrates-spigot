@@ -1,25 +1,22 @@
 package su.nightexpress.excellentcrates.api.effect;
 
 import org.bukkit.Location;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 
-import su.nightexpress.engine.bukkit.particle.ParticleEffect;
-import su.nightexpress.engine.id.Identifiable;
-import su.nightexpress.nightcore.bridge.key.AdaptedKey;
-import su.nightexpress.nightcore.config.FileConfig;
+import su.nightexpress.engine.bukkit.particle.ParticleSpec;
+import su.nightexpress.engine.id.Identifier;
+import su.nightexpress.excellentcrates.api.effect.particle.ParticleEmitter;
 
 @NullMarked
-public interface EffectModel<T extends EffectModelSettings> extends Identifiable {
+public interface EffectModel {
 
-    /**
-     * @param origin   The center location of the crate block
-     * @param settings The effect settings
-     * @param step     The current animation frame
-     */
-    void playStep(Location origin, ParticleEffect<?> effect, @NonNull T settings, int step);
+    Identifier getTypeId();
 
-    EffectProfile<T> loadProfile(AdaptedKey key, FileConfig config);
+    EffectFrames getFrames();
 
-    void writeDefaultProfile(FileConfig config);
+    ParticleSpec getBaseParticle();
+
+    void setBaseParticle(ParticleSpec particle);
+
+    void emitFrame(Location origin, int step, ParticleEmitter emitter);
 }

@@ -23,6 +23,6 @@ public class CrateEditorDialogRegistrar implements StartupComponent {
     @Override
     public void start() {
         this.coreUI.registerDialog(CrateEditorUIKeys.DIALOG_CREATION, new CrateCreationDialog(this.uiController));
-        this.coreUI.registerDialog(CrateEditorUIKeys.DIALOG_DELETION, new CrateDeletionDialog(this.uiController));
+        this.coreUI.registerDialog(CrateEditorUIKeys.DIALOG_DELETION, new CrateDeletionDialog());
     }
 }

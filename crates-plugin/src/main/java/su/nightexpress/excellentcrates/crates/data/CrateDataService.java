@@ -101,12 +101,14 @@ public class CrateDataService {
         return this.registry.contains(id);
     }
 
-    public void deleteCrate(Crate crate) {
+    public boolean deleteCrate(Crate crate) {
         if (this.ioService.deleteCrateFile(crate)) {
             this.unloadCrate(crate);
 
             this.extensions.forEach(extension -> extension.onDelete(crate));
+            return true;
         }
+        return false;
     }
 
     public void markDirty(Crate crate) {

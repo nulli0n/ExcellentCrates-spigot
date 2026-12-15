@@ -266,7 +266,7 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
             editorContext.extensions.register(cooldownContext.getEditorExtension());
             dataContext.extensions.register(cooldownContext.getDataExtension());
             quotaContext.quotaProcessors.register(cooldownContext.getQuotaProcessor());
-            cratePlaceholders.registerPlaceholder(cooldownContext.getCratePlaceholder());
+            cratePlaceholders.registerCratePlaceholder(cooldownContext.getCratePlaceholder());
 
             apiBuilder.cooldowns(cooldownContext.api);
         }

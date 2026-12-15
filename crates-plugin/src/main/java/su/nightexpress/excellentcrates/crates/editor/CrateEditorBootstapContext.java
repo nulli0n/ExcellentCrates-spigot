@@ -10,12 +10,13 @@ import su.nightexpress.engine1.registry.TinyRegistry;
 import su.nightexpress.engine1.ui.CoreUIService;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.crate.command.CrateCommand;
+import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorAPI;
 import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorExtension;
 import su.nightexpress.excellentcrates.api.crate.placeholder.CratePlaceholders;
 import su.nightexpress.excellentcrates.api.crate.registry.CrateRegistry;
-import su.nightexpress.excellentcrates.api.crate.editor.CrateEditorAPI;
 import su.nightexpress.excellentcrates.crates.data.CrateDataService;
-import su.nightexpress.excellentcrates.crates.editor.command.CrateEditorCommandExtension;
+import su.nightexpress.excellentcrates.crates.editor.command.EditorCrateCommand;
+import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorContextProvider;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIController;
 import su.nightexpress.excellentcrates.crates.editor.ui.CrateEditorUIService;
 import su.nightexpress.excellentcrates.crates.editor.ui.controller.CrateEditorDialogRegistrar;
@@ -44,17 +45,20 @@ public class CrateEditorBootstapContext extends NamedBootstrapContext {
         this.extensions = new SimpleRegistry<>();
 
         CrateEditorService editorService = new CrateEditorService(dataService);
+        CrateEditorContextProvider contextProvider = new CrateEditorContextProvider(registry, editorService);
         CrateEditorUIService uiService = new CrateEditorUIService(coreUI);
-        CrateEditorUIController uiController = new CrateEditorUIController(editorService, uiService, dispatcher);
+        CrateEditorUIController uiController = new CrateEditorUIController(
+            editorService, uiService, dispatcher, contextProvider
+        );
 
         this.addComponent(
             new CrateEditorMenuRegistrar(
-                plugin, coreUI, registry, itemFactory, cratePlaceholders, extensions, uiController
+                plugin, coreUI, itemFactory, cratePlaceholders, extensions, uiController
             )
         );
         this.addComponent(new CrateEditorDialogRegistrar(coreUI, uiController));
 
-        this.editorCommand = new CrateEditorCommandExtension(uiService, dispatcher);
+        this.editorCommand = new EditorCrateCommand(uiController);
         this.api = new DefaultEditorAPI(this.extensions);
     }
 }

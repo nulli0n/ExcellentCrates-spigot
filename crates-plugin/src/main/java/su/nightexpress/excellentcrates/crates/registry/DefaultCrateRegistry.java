@@ -29,7 +29,7 @@ public class DefaultCrateRegistry implements CrateRegistry {
 
     @Override
     public CrateReference createReference(Identifier crateId) {
-        return new DefaultCrateReference(crateId, this);
+        return new CrateReference(crateId, this);
     }
 
     @Override
