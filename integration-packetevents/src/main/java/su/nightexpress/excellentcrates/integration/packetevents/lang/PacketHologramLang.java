@@ -17,12 +17,12 @@ import su.nightexpress.nightcore.util.text.night.wrapper.TagWrappers;
 @NullMarked
 public final class PacketHologramLang {
 
-    public static final LocaleNamespace ROOT  = new LocaleNamespace("extension.packetevents");
-    public static final LocaleNamespace UI    = ROOT.inFile(LocaleFiles.UI);
-    public static final LocaleNamespace ENUMS = ROOT.inFile(LocaleFiles.ENUMS);
+    public static final LocaleNamespace  ROOT  = new LocaleNamespace("extension.packetevents");
+    private static final LocaleNamespace UI    = ROOT.childFile(LocaleFiles.UI);
+    private static final LocaleNamespace ENUMS = ROOT.childFile(LocaleFiles.ENUMS);
 
     public static final LocaleKey<LocalizedEnum<Billboard>> ENUM_BILLBOARD = ENUMS.register(
-        "enum.billboard", LocalizedEnums.of(Billboard.class)
+        "billboard", LocalizedEnums.of(Billboard.class)
     );
 
     public static final LocaleKey<LocalizedLabel> DIALOG_HOLOGRAM_SETTINGS_TITLE = UI.register(

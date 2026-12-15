@@ -4,8 +4,8 @@ import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.engine.bootstrap.ModuleBridge;
 import su.nightexpress.engine.service.ServiceRegistry;
-import su.nightexpress.engine0.bootstrap.EngineServices;
-import su.nightexpress.engine0.locale.LocaleConsumer;
+import su.nightexpress.engine.bootstrap.EngineServices;
+import su.nightexpress.engine.locale.LocaleConsumer;
 import su.nightexpress.engine1.backend.BuiltBackend;
 import su.nightexpress.engine1.backend.ModuleBackend;
 import su.nightexpress.engine1.ui.CoreUIService;
@@ -25,8 +25,7 @@ public final class PacketHologramBackend implements ModuleBackend<HologramProvid
         CoreUIService coreUI = services.require(CoreServices.UI);
         LocaleConsumer localeConsumer = services.require(EngineServices.LOCALE_CONSUMER);
 
-        localeConsumer.consume(PacketHologramLang.UI);
-        localeConsumer.consume(PacketHologramLang.ENUMS);
+        localeConsumer.consume(PacketHologramLang.ROOT);
 
         coreUI.registerDialog(PacketHologramUIKeys.DIALOG_HOLOGRAM_SETTINGS, new PacketHologramSettingsDialog());
 
