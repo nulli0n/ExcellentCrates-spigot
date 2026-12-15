@@ -137,6 +137,12 @@ public final class CratesModuleBootstrap extends BaseModuleBootstrap {
         );
 
         pipelineContext.api.registerStage(
+            PipelinePhase.PRE_ROLL,
+            PipelineStageOrder.PRE_ROLL_ITEM_LIMIT,
+            itemContext.getPreRollStage()
+        );
+
+        pipelineContext.api.registerStage(
             PipelinePhase.VALIDATION,
             PipelineStageOrder.VALIDATE_ITEM,
             itemContext.getValidationStage()

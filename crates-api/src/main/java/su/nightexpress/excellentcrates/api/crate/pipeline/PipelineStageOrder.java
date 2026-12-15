@@ -8,6 +8,7 @@ public final class PipelineStageOrder {
     public static final int BUILD_BATCH = 100;
 
     public static final int PRE_ROLL_ANIMATION         = 500;
+    public static final int PRE_ROLL_ITEM_LIMIT        = 550;
     public static final int PRE_ROLL_CRATE_QUOTA       = 1000;
     public static final int PRE_ROLL_REWARD_VALIDATION = 1500;
     public static final int PRE_ROLL_COST_SELECTION    = 2000;
