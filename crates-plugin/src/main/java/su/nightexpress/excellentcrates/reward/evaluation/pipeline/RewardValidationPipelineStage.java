@@ -1,17 +1,17 @@
 package su.nightexpress.excellentcrates.reward.evaluation.pipeline;
 
+import java.util.Arrays;
+import java.util.Objects;
 import java.util.Set;
 
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 
 import su.nightexpress.excellentcrates.api.crate.Crate;
-import su.nightexpress.excellentcrates.api.crate.component.CrateComponentKeys;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineChain;
 import su.nightexpress.excellentcrates.api.crate.pipeline.PipelineStage;
 import su.nightexpress.excellentcrates.api.crate.pipeline.component.PipelineComponentKeys;
 import su.nightexpress.excellentcrates.api.crate.pipeline.context.PipelineContext;
-import su.nightexpress.excellentcrates.api.reward.crate.CrateRewardsComponent;
 import su.nightexpress.excellentcrates.api.reward.dispatcher.RewardMessageDispatcher;
 import su.nightexpress.excellentcrates.reward.evaluation.RewardEvaluationService;
 import su.nightexpress.excellentcrates.reward.evaluation.RollableReward;
@@ -39,13 +39,22 @@ public class RewardValidationPipelineStage implements PipelineStage {
             return;
         }
 
+        // Check if there is a free inventory slot for each reward
+        int rewardsRequired = Math.max(1, this.evaluationService.getRequiredRewards(crate));
+        int freeSlots = (int) Arrays.stream(player.getInventory().getStorageContents())
+            .filter(Objects::isNull)
+            .count();
+        if (freeSlots < rewardsRequired) {
+            this.dispatcher.sendBase(player, crate, RewardsLang.EVALUATION_INVENTORY_SPACE);
+            chain.abort();
+            return;
+        }
+
         context.getComponent(PipelineComponentKeys.BATCH).ifPresent(batch -> {
+            batch.limitMaxAllowed(freeSlots / rewardsRequired);
+
             boolean allLimited = pool.stream().allMatch(reward -> !reward.threshold().isAbsent());
             if (allLimited) {
-                int rewardsRequired = crate.getComponent(CrateComponentKeys.REWARDS)
-                    .map(CrateRewardsComponent::getRollCount)
-                    .orElse(1);
-
                 int totalRewardAmount = pool.stream()
                     .mapToInt(reward -> reward.threshold().getThreshold())
                     .sum();
