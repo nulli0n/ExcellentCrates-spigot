@@ -116,6 +116,14 @@ public final class KeyLang implements LangContainer {
             TagWrappers.WHITE.wrap(SharedPlaceholders.KEY_NAME) + "."
         );
 
+    public static final MessageLocale KEY_GIVE_UNCLAIMED = LangEntry
+        .builder("keys.key.give.unclaimed")
+        .chatMessage("Your inventory is full, so " +
+            TagWrappers.WHITE.wrap("x" + CommonPlaceholders.GENERIC_AMOUNT) + " " +
+            TagWrappers.WHITE.wrap(SharedPlaceholders.KEY_NAME) + " went to your unclaimed keys. " +
+            "Make some space and redeem them."
+        );
+
     public static final MessageLocale KEY_REMOVE_FEEDBACK = LangEntry
         .builder("keys.key.remove.feedback")
         .chatMessage("You removed " + TagWrappers.WHITE.wrap("x" + CommonPlaceholders.GENERIC_AMOUNT) + " " +
@@ -158,10 +166,6 @@ public final class KeyLang implements LangContainer {
     public static final MessageLocale KEY_REDEEM_NO_UNCLAIMED = LangEntry
         .builder("keys.key.redeem.no_unclaimed")
         .chatMessage("You have no unclaimed " + TagWrappers.WHITE.wrap(SharedPlaceholders.KEY_NAME) + ".");
-
-    public static final MessageLocale ERROR_INVENTORY_SPACE = LangEntry
-        .builder("keys.error.inventory_space")
-        .chatMessage("The player's inventory does not have enough space.");
 
     public static final MessageLocale ERROR_ITEM_CREATION_FAILED = LangEntry
         .builder("keys.error.item_creation_failed")

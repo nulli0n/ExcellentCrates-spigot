@@ -13,6 +13,7 @@ import su.nightexpress.engine1.data.cache.CacheStrategy;
 import su.nightexpress.excellentcrates.api.CratesPlugin;
 import su.nightexpress.excellentcrates.api.key.CrateKey;
 import su.nightexpress.excellentcrates.api.key.balance.IKeyBalance;
+import su.nightexpress.excellentcrates.api.key.dispatcher.KeyMessageDispatcher;
 import su.nightexpress.excellentcrates.keys.item.KeyItemService;
 import su.nightexpress.excellentcrates.keys.lang.KeyLang;
 import su.nightexpress.excellentcrates.keys.storage.db.KeyStorageCachedDataService;
@@ -26,13 +27,16 @@ import su.nightexpress.nightcore.util.placeholder.CommonPlaceholders;
 public class KeyBalanceService {
 
     private final CratesPlugin                plugin;
+    private final KeyMessageDispatcher        dispatcher;
     private final KeyStorageCachedDataService storageService;
     private final KeyItemService              itemService;
 
     public KeyBalanceService(CratesPlugin plugin,
+                             KeyMessageDispatcher dispatcher,
                              KeyStorageCachedDataService storageService,
                              KeyItemService itemService) {
         this.plugin = plugin;
+        this.dispatcher = dispatcher;
         this.storageService = storageService;
         this.itemService = itemService;
     }
@@ -122,11 +126,18 @@ public class KeyBalanceService {
         if (!result.success()) {
             return result;
         }
-        storedKey.setUnclaimedAmount(0);
+
+        // Keys that did not fit were added on top of the unclaimed amount.
+        int leftover = storedKey.getUnclaimedAmount() - unclaimed;
+        storedKey.setUnclaimedAmount(leftover);
         this.storageService.markDirty(storedKey);
 
+        if (leftover == unclaimed) {
+            return ActionResult.fail();
+        }
+
         return ActionResult.ok(KeyLang.KEY_REDEEM_FEEDBACK, ctx -> ctx
-            .with(CommonPlaceholders.GENERIC_AMOUNT, () -> NumberUtil.format(unclaimed))
+            .with(CommonPlaceholders.GENERIC_AMOUNT, () -> NumberUtil.format(unclaimed - leftover))
         );
     }
 
@@ -151,11 +162,18 @@ public class KeyBalanceService {
 
             int space = InventoryUtils.countInventorySpace(player, keyItem);
             if (space < absAmount) {
-                return ActionResult.fail(KeyLang.ERROR_INVENTORY_SPACE);
+                int leftover = absAmount - space;
+                StoredKey storedKey = this.storageService.getCachedOrCreate(
+                    player.getUniqueId(), key.getId(), CacheStrategy.PERMANENT
+                );
+                storedKey.setUnclaimedAmount(storedKey.getUnclaimedAmount() + leftover);
+                this.storageService.markDirty(storedKey);
+                this.dispatcher.sendBase(player, key, KeyLang.KEY_GIVE_UNCLAIMED, ctx -> ctx
+                    .with(CommonPlaceholders.GENERIC_AMOUNT, () -> NumberUtil.format(leftover))
+                );
             }
 
-            keyItem.setAmount(absAmount);
-            Players.addItem(player, keyItem);
+            Players.addItem(player, keyItem, Math.min(absAmount, space));
         }
 
         return ActionResult.ok(KeyLang.KEY_GIVE_FEEDBACK, ctx -> ctx
@@ -167,6 +185,7 @@ public class KeyBalanceService {
      * Gives a key to a player asynchronously.
      * If the key is virtual, it will update the player's virtual balance in the database.
      * If the key is physical and the player is online, it will add the key item to their inventory.
+     * Keys that do not fit in the inventory are added to the unclaimed amount.
      * If the player is offline, it will add the unclaimed amount to their account for later retrieval.
      * 
      * @param playerId the UUID of the player to give the key to

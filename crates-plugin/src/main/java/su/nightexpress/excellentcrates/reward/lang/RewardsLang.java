@@ -43,6 +43,12 @@ public class RewardsLang implements LangContainer {
                 " has no rewards available for you."
         );
 
+    public static final MessageLocale EVALUATION_INVENTORY_SPACE = LangEntry
+        .builder("rewards.evaluation.inventory_space")
+        .chatMessage(Sound.ENTITY_VILLAGER_NO,
+            "Your inventory is too full to open " + TagWrappers.WHITE.wrap(SharedPlaceholders.CRATE_NAME) + "."
+        );
+
     public static final MessageLocale GRANT_NOTIFY = LangEntry
         .builder("rewards.grant.notify")
         .chatMessage("You won " + TagWrappers.WHITE.wrap(SharedPlaceholders.REWARD_NAME) + " from " +
